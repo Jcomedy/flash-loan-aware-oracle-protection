@@ -1,0 +1,10 @@
+{
+  "collateralCOL": "1000",
+  "borrowMUSDC": "300",
+  "referenceMUSDCperCOL": "1",
+  "blockSeconds": 12,
+  "windowSeconds": 120,
+  "thresholdBps": [500, 1000, 2000],
+  "durationBlocks": [1, 5, 10],
+  "priceChangePercent": 20
+}

@@ -1,5 +1,7 @@
 # Dependencies
 node_modules/
+.venv/
+__pycache__/
 
 # Hardhat generated files
 artifacts/
@@ -15,6 +17,8 @@ ignition/deployments/
 
 # Runtime demo output
 results/baseline-demo.json
+results/baseline/
+results/duration/
 
 # Environment variables and secrets
 .env
