@@ -34,7 +34,7 @@ contract OracleAdapter is IPriceOracle{
 
         //freshness check
         uint256 ageSec = block.timestamp - endTimestamp;
-        require(ageSec > maxAgeSeconds, "Stale observation");
+        require(ageSec <= maxAgeSeconds, "Stale observation");
 
         //price deviation check
         uint256 spotPrice = twapOracle.amm().getSpotPrice();
