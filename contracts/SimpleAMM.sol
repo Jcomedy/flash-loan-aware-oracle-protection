@@ -43,6 +43,21 @@ contract SimpleAMM is Ownable, ReentrancyGuard {
     uint256 public feeBps;
 
     // =============================================================
+    // Price Observation
+    // =============================================================
+
+    struct PriceObservation {
+    uint256 timestamp;
+    uint256 cumulativePrice;
+    }
+
+    // Cumulative mUSDC-per-COL price, scaled by 1e18, multiplied by seconds.
+    uint256 public priceCumulative;
+    uint256 public lastPriceTimestamp;
+
+    PriceObservation[] public priceObservations;
+
+    // =============================================================
     // Events
     // =============================================================
 
@@ -68,6 +83,11 @@ contract SimpleAMM is Ownable, ReentrancyGuard {
         address indexed tokenOut,
         uint256 amountIn,
         uint256 amountOut
+    );
+
+    event PriceObservationRecorded(
+        uint256 indexed timestamp,
+        uint256 cumulativePrice
     );
 
     // =============================================================
@@ -212,6 +232,36 @@ contract SimpleAMM is Ownable, ReentrancyGuard {
             reserveCollateral;
     }
 
+    // =============================================================
+    // Price cumulation observations
+    // =============================================================
+    function currentCumulativePrice() public view
+        returns (uint256 cumulativePrice, uint256 timestamp)
+    {
+        uint256 spotPrice = getSpotPrice();
+        timestamp = block.timestamp;
+
+        cumulativePrice = priceCumulative + spotPrice * (timestamp - lastPriceTimestamp);
+    }
+
+    function recordObservation() external {
+        (uint256 cumulativePrice, uint256 timestamp) = currentCumulativePrice();
+        uint256 count = priceObservations.length;
+        //make sure there’s a previous observation to compare against and see whether this timestamp is already recorded
+        //what if diff prices in the same timestamp
+        if (count != 0 && priceObservations[count - 1].timestamp == timestamp) {
+        return;
+        }
+
+        priceObservations.push(PriceObservation({timestamp: timestamp, cumulativePrice: cumulativePrice}));
+
+        emit PriceObservationRecorded(timestamp, cumulativePrice);
+        
+    }
+
+    function observationCount() external view returns (uint256) {
+    return priceObservations.length;
+    }
     // =============================================================
     // Swap quotation
     // =============================================================
@@ -423,10 +473,18 @@ contract SimpleAMM is Ownable, ReentrancyGuard {
      *      The old reserves remain available when this
      *      function is called.
      */
-    function _beforeReserveUpdate()
-        internal
-        virtual
+    function _beforeReserveUpdate() internal virtual
     {
         // Cumulative price integration point.
+        uint256 currTimestamp = block.timestamp;
+
+        if (lastPriceTimestamp != 0){
+            uint256 interval = currTimestamp - lastPriceTimestamp;
+            if (interval != 0) {
+                priceCumulative += getSpotPrice()*interval;
+            }
+        }
+        
+        lastPriceTimestamp = currTimestamp;
     }
 }

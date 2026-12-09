@@ -269,7 +269,7 @@ async function main() {
     await (
         await collateral.connect(alice).approve(
             lendingAddress,
-            COLLATERAL_AMOUNT
+            COLLATERAL_AMOUNT,
         )
     ).wait();
 
