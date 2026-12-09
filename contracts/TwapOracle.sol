@@ -27,6 +27,9 @@ contract TwapOracle {
         uint256 endCumulative;
         (endTimestamp, endCumulative) = amm.priceObservations(count - 1);
 
+        (uint256 oldestTimestamp, ) = amm.priceObservations(0);
+        require(endTimestamp - oldestTimestamp >= windowSeconds, "Insufficient History");
+
         uint256 cutoff = endTimestamp - windowSeconds;
         require(cutoff > 0, "Insufficient History");
 
