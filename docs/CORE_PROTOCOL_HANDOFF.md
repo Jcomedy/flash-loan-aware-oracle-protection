@@ -442,48 +442,24 @@ Repayment does not require a valid oracle price.
 
 ## 12. Member 2 — Oracle Integration
 
-The SimpleAMM contract provides an integration
-hook for cumulative price tracking:
+Both lenders use the same `LendingProtocol` implementation and fixed 70% LTV. The oracle address passed to each constructor selects the price path.
 
-```solidity
-function _beforeReserveUpdate()
-    internal
-    virtual
-{
-    // Cumulative price integration point.
-}
-```
+| Lender | Price path |
+| --- | --- |
+| Baseline | `SimpleAMM.getSpotPrice()` → `SpotPriceOracle.getPrice()` → lender |
+| Protected | AMM observations → `TwapOracle.getTwap()` → `OracleAdapter.getPrice()` → lender |
 
-All reserve modifications pass through:
+The adapter also reads the current spot price from the same AMM to check deviation. When all checks pass, it returns the TWAP in mUSDC per COL, scaled by `1e18`. A rejected oracle read reverts the borrow before debt or token balances change.
 
-```solidity
-function _updateReserves(
-    uint256 newCollateralReserve,
-    uint256 newUSDCReserve
-) internal
-```
+| Interface | Behavior |
+| --- | --- |
+| `SimpleAMM.recordObservation()` | Saves a timestamp and cumulative price. The runner sends this transaction on its observation schedule, including during periods without swaps. |
+| `TwapOracle.getTwap()` | Returns `(price, startTimestamp, endTimestamp)`. At least two observations must span the configured window. With irregular sampling, the actual averaging interval can exceed the configured minimum. |
+| `OracleAdapter.getPrice()` | Checks the age of the ending observation and the absolute difference between spot and TWAP, measured relative to TWAP. Equality at either limit passes. |
 
-The hook executes before recorded reserves are
-replaced, so the previous reserve values remain
-available.
+The deployment defaults are a **120-second TWAP window**, **24-second maximum observation age**, and **1,000 bps (10%) maximum deviation**. The 24-second age limit assumes an intended observation cadence of 12 seconds. The runner controls that cadence.
 
-Member 2 should coordinate cumulative price
-tracking with this hook.
-
-The first liquidity initialization requires
-special handling because the previous reserves
-are zero.
-
-The TWAP implementation should also account
-for elapsed time since the last reserve update.
-
-The protected oracle must implement IPriceOracle
-and preserve the agreed price denomination
-and scaling.
-
-The same LendingProtocol implementation
-should be reused without changing its LTV
-or core accounting logic.
+[System architecture diagram](./SYSTEM_ARCHITECTURE)
 
 ---
 
@@ -507,6 +483,29 @@ be used as a functional correctness reference.
 
 The normal demo does not constitute an attack
 simulation or an oracle protection evaluation.
+
+### Update after member 3's tasks are done:
+
+1. Start on local Hardhat chain `31337`. Use the shared deployment configuration in §5. Seed the AMM with 100,000 COL and 100,000 mUSDC at a 30 bps fee. Give Alice and Bob 10,000 of each token before invoking the helper.
+2. Import the [deployment helper](../scripts/deployLendingPair.ts) into the demo or test runner. Pass the same Hardhat connection used to deploy the tokens and AMM. The default owner signer must be able to mint mUSDC.
+3. Use the returned lender instances. The helper deploys and funds each with 500,000 mUSDC. Each lender requires its own collateral approval and deposit.
+4. Record an initial observation after adding liquidity. Advance simulated time and record observations until the saved history spans the window. With equal reserves and 1,000 COL deposited in each lender, verify that both report a 700 mUSDC borrow limit.
+5. Snapshot the initialized state. Run the baseline trial and save the result outside chain state. Restore the snapshot before the protected trial and replay the same actions at matching timestamps.
+
+From a script under `scripts/`, the helper call is:
+
+```ts
+import { deployLendingPair } from "./deployLendingPair.js";
+
+const { baselineLending, protectedLending, spotOracle, twapOracle, oracleAdapter } =
+    await deployLendingPair(connection, collateralAddress, usdcAddress, ammAddress, {
+        windowSeconds: 120,
+        maxAgeSeconds: 24,
+        maxDeviationBps: 1000,
+    });
+```
+
+For a short protection demo, use the [protected borrowing tests](../test/DeployLendingPair.test.ts). With a stable price and eligible collateral, a borrow succeeds when the ending observation is exactly 24 seconds old. At 25 seconds the protected lender rejects the request. Measure age at the block containing the borrowing transaction.
 
 ---
 
@@ -542,8 +541,21 @@ Experiment scripts should explicitly control
 and record block timestamps, elapsed time,
 initial state, and configuration.
 
+### Update after member 2's tasks are done:
+
 The baseline deployment does not enforce
 a fixed 12-second block interval.
+
+| Parameter | Values or convention |
+| --- | --- |
+| TWAP window | 60, 120, or 240 seconds for the proposed 5, 10, or 20 blocks at 12 seconds per block |
+| Deviation threshold | 500, 1,000, or 2,000 bps for 5%, 10%, or 20% |
+| Freshness | Record the maximum age and actual observation cadence separately |
+| Liquidity | The helper asserts 100,000 units of each AMM token. The 500,000-reserve experiment requires configurable reserve assertions or a separate fixture. Preserve the initial 1:1 reserve ratio and record lender funding separately. |
+
+Save the configuration and result for each trial. Include lender type, reserves, fee, LTV, configured window, actual TWAP start/end timestamps, observation age at borrow time, spot price, TWAP, pre-trial reference price, requested amount, collateral, debt before and after, and outcome. Record observation-update gas separately from borrowing gas. If history is insufficient, mark the TWAP unavailable.
+
+Preserve the exact oracle rejection messages: `Insufficient History`, `Stale observation`, and `Price deviation is too big`. Record lending failures such as `Borrow exceeds LTV limit` and `Insufficient lending liquidity` separately so the evaluation can attribute each rejected request to its cause.
 
 ---
 
@@ -645,11 +657,13 @@ transactions are not automatically reverted.
 | SpotPriceOracle | 7 |
 | LendingProtocol | 24 |
 | Hardhat Template Tests | 5 |
-| Total | 67 |
+| OracleProtection | 5 |
+| Protected Lending Path | 2|
+| Total | 74 |
 
-Project-specific tests: 62/62 passed.
+Project-specific tests: 69/69 passed.
 
-All tests including template tests: 67/67 passed.
+All tests including template tests: 74/74 passed.
 
 Five contract instances were successfully
 deployed to the local Hardhat network.
@@ -659,6 +673,17 @@ executed against the deployed contracts.
 
 These results establish functional correctness
 for the tested cases, not comprehensive security.
+
+### Details on test added by member 2:
+Run from the repository root:
+
+```bash
+npx hardhat test mocha test/OracleProtection.test.ts
+npx hardhat test mocha test/DeployLendingPair.test.ts --grep "protected lending"
+```
+
+The oracle suite contains five cases covering constant and changing prices, insufficient history, and deviation acceptance and rejection. The filtered lending suite contains two cases covering borrowing at the freshness limit and rejection one second beyond it. Record the tested commit and observed pass counts after running these commands.
+
 
 ---
 
@@ -681,6 +706,7 @@ for the tested cases, not comprehensive security.
 - Hardhat network.connect() emits a deprecation warning.
 - Previously reported npm dependency audit findings
   remain subject to review.
+- The runner must build and maintain observation history. Both spot and TWAP come from the same pool. A fresh observation establishes the recency of that pool's price history. Irregular sampling can lengthen the measured TWAP interval, so record the returned timestamps when comparing windows.
 
 ---
 
@@ -711,7 +737,7 @@ Baseline deployment: COMPLETE
 
 Normal lending integration demo: COMPLETE
 
-Oracle protection integration: PENDING
+Oracle protection integration: COMPLETE
 
 Security simulation: PENDING
 
@@ -719,3 +745,6 @@ Experimental evaluation: PENDING
 
 Team integration requires coordination between
 all four project members.
+
+### Additional details on update from member 2
+The paired deployment helper connects the baseline lender to the spot oracle and the protected lender to the validation adapter. Oracle and lending integration tests are available. David can reuse the returned contract instances for the demo, and Do can supply oracle settings and collect matched trial results. 
