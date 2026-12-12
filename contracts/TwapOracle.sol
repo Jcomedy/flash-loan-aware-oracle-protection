@@ -27,10 +27,11 @@ contract TwapOracle {
         uint256 endCumulative;
         (endTimestamp, endCumulative) = amm.priceObservations(count - 1);
 
-        require(endTimestamp >= windowSeconds, "Insufficient History");
-        uint256 cutoff = endTimestamp - windowSeconds;
         (uint256 oldestTimestamp, ) = amm.priceObservations(0);
-        require(oldestTimestamp <= cutoff, "Insufficient History");
+        require(endTimestamp - oldestTimestamp >= windowSeconds, "Insufficient History");
+
+        uint256 cutoff = endTimestamp - windowSeconds;
+        require(cutoff > 0, "Insufficient History");
 
         // Find the newest observation <= the cutoff. The oldest observation qualifies and the latest is after the cutoff.
         uint256 low = 0;

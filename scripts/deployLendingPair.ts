@@ -27,7 +27,7 @@ export async function deployLendingPair(
     const usdc = await ethers.getContractAt("MockERC20", usdcAddress, owner);
     const amm = await ethers.getContractAt("SimpleAMM", ammAddress);
 
-    //make sure token are in base 10^18
+    //make sure token are in base 10^18    
     const unit = 10n ** 18n;
     const reserve = 100_000n * unit;
     const userBalance = 10_000n * unit;
@@ -97,3 +97,5 @@ export async function deployLendingPair(
     };
 
 }
+
+
