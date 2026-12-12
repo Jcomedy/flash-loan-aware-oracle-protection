@@ -1,0 +1,71 @@
+id,demo,oracle,prefund,blocks,manipulated_markets,threshold_bps,max_age_s,flash,requested_borrow,outcome,debt,excess_debt,gas,market0_spot_before_flash,market0_twap,median_twap
+atomic,Demo I/II: single-transaction flash loan (AttackSimulation),spot,0,0,0,1000,240,50000,1000,success,1000.0,300.0,305169.0,1.0,1.0,1.0
+atomic,Demo I/II: single-transaction flash loan (AttackSimulation),twap,0,0,0,1000,240,50000,1000,Price deviation is too big,0.0,0.0,,1.0,1.0,1.0
+multiblock-10000-1-500,Demo III: prefunded multi-block + 50k flash (ProtectedMultiBlock grid),spot,10000,1,1,500,240,50000,1000,success,1000.0,300.0,291489.0,1.20967,1.0194693571428572,1.0
+multiblock-10000-1-500,Demo III: prefunded multi-block + 50k flash (ProtectedMultiBlock grid),twap,10000,1,1,500,240,50000,1000,Price deviation is too big,0.0,0.0,,1.20967,1.0194693571428572,1.0
+multiblock-10000-1-1000,Demo III: prefunded multi-block + 50k flash (ProtectedMultiBlock grid),spot,10000,1,1,1000,240,50000,1000,success,1000.0,300.0,291489.0,1.20967,1.0194693571428572,1.0
+multiblock-10000-1-1000,Demo III: prefunded multi-block + 50k flash (ProtectedMultiBlock grid),twap,10000,1,1,1000,240,50000,1000,Price deviation is too big,0.0,0.0,,1.20967,1.0194693571428572,1.0
+multiblock-10000-1-2000,Demo III: prefunded multi-block + 50k flash (ProtectedMultiBlock grid),spot,10000,1,1,2000,240,50000,1000,success,1000.0,300.0,291489.0,1.20967,1.0194693571428572,1.0
+multiblock-10000-1-2000,Demo III: prefunded multi-block + 50k flash (ProtectedMultiBlock grid),twap,10000,1,1,2000,240,50000,1000,Price deviation is too big,0.0,0.0,,1.20967,1.0194693571428572,1.0
+multiblock-10000-5-500,Demo III: prefunded multi-block + 50k flash (ProtectedMultiBlock grid),spot,10000,5,1,500,240,50000,1000,success,1000.0,300.0,291489.0,1.20967,1.0680312234042553,1.0
+multiblock-10000-5-500,Demo III: prefunded multi-block + 50k flash (ProtectedMultiBlock grid),twap,10000,5,1,500,240,50000,1000,Price deviation is too big,0.0,0.0,,1.20967,1.0680312234042553,1.0
+multiblock-10000-5-1000,Demo III: prefunded multi-block + 50k flash (ProtectedMultiBlock grid),spot,10000,5,1,1000,240,50000,1000,success,1000.0,300.0,291489.0,1.20967,1.0680312234042553,1.0
+multiblock-10000-5-1000,Demo III: prefunded multi-block + 50k flash (ProtectedMultiBlock grid),twap,10000,5,1,1000,240,50000,1000,Price deviation is too big,0.0,0.0,,1.20967,1.0680312234042553,1.0
+multiblock-10000-5-2000,Demo III: prefunded multi-block + 50k flash (ProtectedMultiBlock grid),spot,10000,5,1,2000,240,50000,1000,success,1000.0,300.0,291489.0,1.20967,1.0680312234042553,1.0
+multiblock-10000-5-2000,Demo III: prefunded multi-block + 50k flash (ProtectedMultiBlock grid),twap,10000,5,1,2000,240,50000,1000,Price deviation is too big,0.0,0.0,,1.20967,1.0680312234042553,1.0
+multiblock-10000-10-500,Demo III: prefunded multi-block + 50k flash (ProtectedMultiBlock grid),spot,10000,10,1,500,240,50000,1000,success,1000.0,300.0,291489.0,1.20967,1.20296056,1.0
+multiblock-10000-10-500,Demo III: prefunded multi-block + 50k flash (ProtectedMultiBlock grid),twap,10000,10,1,500,240,50000,1000,Price deviation is too big,0.0,0.0,,1.20967,1.20296056,1.0
+multiblock-10000-10-1000,Demo III: prefunded multi-block + 50k flash (ProtectedMultiBlock grid),spot,10000,10,1,1000,240,50000,1000,success,1000.0,300.0,291489.0,1.20967,1.20296056,1.0
+multiblock-10000-10-1000,Demo III: prefunded multi-block + 50k flash (ProtectedMultiBlock grid),twap,10000,10,1,1000,240,50000,1000,Price deviation is too big,0.0,0.0,,1.20967,1.20296056,1.0
+multiblock-10000-10-2000,Demo III: prefunded multi-block + 50k flash (ProtectedMultiBlock grid),spot,10000,10,1,2000,240,50000,1000,success,1000.0,300.0,291489.0,1.20967,1.20296056,1.0
+multiblock-10000-10-2000,Demo III: prefunded multi-block + 50k flash (ProtectedMultiBlock grid),twap,10000,10,1,2000,240,50000,1000,Price deviation is too big,0.0,0.0,,1.20967,1.20296056,1.0
+multiblock-50000-1-500,Demo III: prefunded multi-block + 50k flash (ProtectedMultiBlock grid),spot,50000,1,1,500,240,50000,1000,success,1000.0,300.0,291489.0,2.24775,1.1158625,1.0
+multiblock-50000-1-500,Demo III: prefunded multi-block + 50k flash (ProtectedMultiBlock grid),twap,50000,1,1,500,240,50000,1000,Price deviation is too big,0.0,0.0,,2.24775,1.1158625,1.0
+multiblock-50000-1-1000,Demo III: prefunded multi-block + 50k flash (ProtectedMultiBlock grid),spot,50000,1,1,1000,240,50000,1000,success,1000.0,300.0,291489.0,2.24775,1.1158625,1.0
+multiblock-50000-1-1000,Demo III: prefunded multi-block + 50k flash (ProtectedMultiBlock grid),twap,50000,1,1,1000,240,50000,1000,Price deviation is too big,0.0,0.0,,2.24775,1.1158625,1.0
+multiblock-50000-1-2000,Demo III: prefunded multi-block + 50k flash (ProtectedMultiBlock grid),spot,50000,1,1,2000,240,50000,1000,success,1000.0,300.0,291489.0,2.24775,1.1158625,1.0
+multiblock-50000-1-2000,Demo III: prefunded multi-block + 50k flash (ProtectedMultiBlock grid),twap,50000,1,1,2000,240,50000,1000,Price deviation is too big,0.0,0.0,,2.24775,1.1158625,1.0
+multiblock-50000-5-500,Demo III: prefunded multi-block + 50k flash (ProtectedMultiBlock grid),spot,50000,5,1,500,240,50000,1000,success,1000.0,300.0,291489.0,2.24775,1.4048550531914894,1.0
+multiblock-50000-5-500,Demo III: prefunded multi-block + 50k flash (ProtectedMultiBlock grid),twap,50000,5,1,500,240,50000,1000,Price deviation is too big,0.0,0.0,,2.24775,1.4048550531914894,1.0
+multiblock-50000-5-1000,Demo III: prefunded multi-block + 50k flash (ProtectedMultiBlock grid),spot,50000,5,1,1000,240,50000,1000,success,1000.0,300.0,291489.0,2.24775,1.4048550531914894,1.0
+multiblock-50000-5-1000,Demo III: prefunded multi-block + 50k flash (ProtectedMultiBlock grid),twap,50000,5,1,1000,240,50000,1000,Price deviation is too big,0.0,0.0,,2.24775,1.4048550531914894,1.0
+multiblock-50000-5-2000,Demo III: prefunded multi-block + 50k flash (ProtectedMultiBlock grid),spot,50000,5,1,2000,240,50000,1000,success,1000.0,300.0,291489.0,2.24775,1.4048550531914894,1.0
+multiblock-50000-5-2000,Demo III: prefunded multi-block + 50k flash (ProtectedMultiBlock grid),twap,50000,5,1,2000,240,50000,1000,Price deviation is too big,0.0,0.0,,2.24775,1.4048550531914894,1.0
+multiblock-50000-10-500,Demo III: prefunded multi-block + 50k flash (ProtectedMultiBlock grid),spot,50000,10,1,500,240,50000,1000,success,1000.0,300.0,291489.0,2.24775,2.207822,1.0
+multiblock-50000-10-500,Demo III: prefunded multi-block + 50k flash (ProtectedMultiBlock grid),twap,50000,10,1,500,240,50000,1000,Price deviation is too big,0.0,0.0,,2.24775,2.207822,1.0
+multiblock-50000-10-1000,Demo III: prefunded multi-block + 50k flash (ProtectedMultiBlock grid),spot,50000,10,1,1000,240,50000,1000,success,1000.0,300.0,291489.0,2.24775,2.207822,1.0
+multiblock-50000-10-1000,Demo III: prefunded multi-block + 50k flash (ProtectedMultiBlock grid),twap,50000,10,1,1000,240,50000,1000,Price deviation is too big,0.0,0.0,,2.24775,2.207822,1.0
+multiblock-50000-10-2000,Demo III: prefunded multi-block + 50k flash (ProtectedMultiBlock grid),spot,50000,10,1,2000,240,50000,1000,success,1000.0,300.0,291489.0,2.24775,2.207822,1.0
+multiblock-50000-10-2000,Demo III: prefunded multi-block + 50k flash (ProtectedMultiBlock grid),twap,50000,10,1,2000,240,50000,1000,Price deviation is too big,0.0,0.0,,2.24775,2.207822,1.0
+multiblock-100000-1-500,Demo III: prefunded multi-block + 50k flash (ProtectedMultiBlock grid),spot,100000,1,1,500,240,50000,1000,success,1000.0,300.0,291489.0,3.994,1.2780142857142858,1.0
+multiblock-100000-1-500,Demo III: prefunded multi-block + 50k flash (ProtectedMultiBlock grid),twap,100000,1,1,500,240,50000,1000,Price deviation is too big,0.0,0.0,,3.994,1.2780142857142858,1.0
+multiblock-100000-1-1000,Demo III: prefunded multi-block + 50k flash (ProtectedMultiBlock grid),spot,100000,1,1,1000,240,50000,1000,success,1000.0,300.0,291489.0,3.994,1.2780142857142858,1.0
+multiblock-100000-1-1000,Demo III: prefunded multi-block + 50k flash (ProtectedMultiBlock grid),twap,100000,1,1,1000,240,50000,1000,Price deviation is too big,0.0,0.0,,3.994,1.2780142857142858,1.0
+multiblock-100000-1-2000,Demo III: prefunded multi-block + 50k flash (ProtectedMultiBlock grid),spot,100000,1,1,2000,240,50000,1000,success,1000.0,300.0,291489.0,3.994,1.2780142857142858,1.0
+multiblock-100000-1-2000,Demo III: prefunded multi-block + 50k flash (ProtectedMultiBlock grid),twap,100000,1,1,2000,240,50000,1000,Price deviation is too big,0.0,0.0,,3.994,1.2780142857142858,1.0
+multiblock-100000-5-500,Demo III: prefunded multi-block + 50k flash (ProtectedMultiBlock grid),spot,100000,5,1,500,240,50000,1000,success,1000.0,300.0,291489.0,3.994,1.9714574468085106,1.0
+multiblock-100000-5-500,Demo III: prefunded multi-block + 50k flash (ProtectedMultiBlock grid),twap,100000,5,1,500,240,50000,1000,Price deviation is too big,0.0,0.0,,3.994,1.9714574468085106,1.0
+multiblock-100000-5-1000,Demo III: prefunded multi-block + 50k flash (ProtectedMultiBlock grid),spot,100000,5,1,1000,240,50000,1000,success,1000.0,300.0,291489.0,3.994,1.9714574468085106,1.0
+multiblock-100000-5-1000,Demo III: prefunded multi-block + 50k flash (ProtectedMultiBlock grid),twap,100000,5,1,1000,240,50000,1000,Price deviation is too big,0.0,0.0,,3.994,1.9714574468085106,1.0
+multiblock-100000-5-2000,Demo III: prefunded multi-block + 50k flash (ProtectedMultiBlock grid),spot,100000,5,1,2000,240,50000,1000,success,1000.0,300.0,291489.0,3.994,1.9714574468085106,1.0
+multiblock-100000-5-2000,Demo III: prefunded multi-block + 50k flash (ProtectedMultiBlock grid),twap,100000,5,1,2000,240,50000,1000,Price deviation is too big,0.0,0.0,,3.994,1.9714574468085106,1.0
+multiblock-100000-10-500,Demo III: prefunded multi-block + 50k flash (ProtectedMultiBlock grid),spot,100000,10,1,500,240,50000,1000,success,1000.0,300.0,291489.0,3.994,3.898192,1.0
+multiblock-100000-10-500,Demo III: prefunded multi-block + 50k flash (ProtectedMultiBlock grid),twap,100000,10,1,500,240,50000,1000,Price deviation is too big,0.0,0.0,,3.994,3.898192,1.0
+multiblock-100000-10-1000,Demo III: prefunded multi-block + 50k flash (ProtectedMultiBlock grid),spot,100000,10,1,1000,240,50000,1000,success,1000.0,300.0,291489.0,3.994,3.898192,1.0
+multiblock-100000-10-1000,Demo III: prefunded multi-block + 50k flash (ProtectedMultiBlock grid),twap,100000,10,1,1000,240,50000,1000,Price deviation is too big,0.0,0.0,,3.994,3.898192,1.0
+multiblock-100000-10-2000,Demo III: prefunded multi-block + 50k flash (ProtectedMultiBlock grid),spot,100000,10,1,2000,240,50000,1000,success,1000.0,300.0,291489.0,3.994,3.898192,1.0
+multiblock-100000-10-2000,Demo III: prefunded multi-block + 50k flash (ProtectedMultiBlock grid),twap,100000,10,1,2000,240,50000,1000,Price deviation is too big,0.0,0.0,,3.994,3.898192,1.0
+boundary-10k-10b-small,Demo III: TWAP boundary (ProtectedAttackBoundary; 5% threshold),spot,10000,10,1,500,240,1000,800,success,800.0,100.0,291480.0,1.20967,1.20296056,1.0
+boundary-10k-10b-small,Demo III: TWAP boundary (ProtectedAttackBoundary; 5% threshold),twap,10000,10,1,500,240,1000,800,success,800.0,100.0,316924.0,1.20967,1.20296056,1.0
+boundary-50k-10b-small,Demo III: TWAP boundary (ProtectedAttackBoundary; 5% threshold),spot,50000,10,1,500,240,1000,1000,success,1000.0,300.0,291480.0,2.24775,2.207822,1.0
+boundary-50k-10b-small,Demo III: TWAP boundary (ProtectedAttackBoundary; 5% threshold),twap,50000,10,1,500,240,1000,1000,success,1000.0,300.0,316924.0,2.24775,2.207822,1.0
+boundary-10k-5b-small,Demo III: TWAP boundary (ProtectedAttackBoundary; 5% threshold),spot,10000,5,1,500,240,1000,800,success,800.0,100.0,291480.0,1.20967,1.0680312234042553,1.0
+boundary-10k-5b-small,Demo III: TWAP boundary (ProtectedAttackBoundary; 5% threshold),twap,10000,5,1,500,240,1000,800,Price deviation is too big,0.0,0.0,,1.20967,1.0680312234042553,1.0
+boundary-50k-10b-large,Demo III: TWAP boundary (ProtectedAttackBoundary; 5% threshold),spot,50000,10,1,500,240,50000,1000,success,1000.0,300.0,291489.0,2.24775,2.207822,1.0
+boundary-50k-10b-large,Demo III: TWAP boundary (ProtectedAttackBoundary; 5% threshold),twap,50000,10,1,500,240,50000,1000,Price deviation is too big,0.0,0.0,,2.24775,2.207822,1.0
+median-one-market,Median demo: one of three markets manipulated (ThreeMarketDefenseDemo),spot,50000,10,1,500,30,1000,1000,success,1000.0,300.0,291480.0,2.24775,2.207822,1.0
+median-one-market,Median demo: one of three markets manipulated (ThreeMarketDefenseDemo),twap,50000,10,1,500,30,1000,1000,success,1000.0,300.0,316924.0,2.24775,2.207822,1.0
+median-one-market,Median demo: one of three markets manipulated (ThreeMarketDefenseDemo),median,50000,10,1,500,30,1000,1000,Borrow exceeds LTV limit,0.0,0.0,,2.24775,2.207822,1.0
+median-two-markets,Median demo: two of three markets manipulated (ThreeMarketDefenseDemo),spot,50000,10,2,500,30,1000,1000,success,1000.0,300.0,291480.0,2.24775,2.2084507874015746,2.1986259842519686
+median-two-markets,Median demo: two of three markets manipulated (ThreeMarketDefenseDemo),twap,50000,10,2,500,30,1000,1000,success,1000.0,300.0,316924.0,2.24775,2.2084507874015746,2.1986259842519686
+median-two-markets,Median demo: two of three markets manipulated (ThreeMarketDefenseDemo),median,50000,10,2,500,30,1000,1000,success,1000.0,300.0,373804.0,2.24775,2.2084507874015746,2.1986259842519686

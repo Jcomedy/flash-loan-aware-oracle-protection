@@ -17,9 +17,7 @@ ignition/deployments/
 
 # Runtime demo output
 results/baseline-demo.json
-results/baseline/
-results/duration/
-results/availability/
+results/security/quick/
 
 # Environment variables and secrets
 .env

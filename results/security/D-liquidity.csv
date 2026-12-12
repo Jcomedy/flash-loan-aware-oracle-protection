@@ -1,0 +1,7 @@
+depth,oracle,attempts,successes,success_rate_percent,rejected_by_oracle,mean_excess_debt,max_excess_debt,profitable_if_default,min_capital_for_success,cost_at_min_capital
+100000,median,51,0,0.0,0,0.0,0.0,0,,
+100000,spot,51,51,100.0,0,1347.84,3665.82,37,1000.0,6.83
+100000,twap,51,13,25.5,37,245.85,2095.8,8,10000.0,54.49
+500000,median,51,0,0.0,0,0.0,0.0,0,,
+500000,spot,51,51,100.0,0,200.96,482.14,0,1000.0,6.88
+500000,twap,51,26,51.0,23,60.72,307.5,0,10000.0,58.74

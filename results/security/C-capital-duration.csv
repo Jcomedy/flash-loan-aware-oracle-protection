@@ -1,0 +1,37 @@
+oracle,prefundPerMarket,blocks,best_flash,max_excess,cost_of_best_attack,outcome
+median,10000,1,0,0.0,54.49,accepted
+median,10000,5,0,0.0,54.49,accepted
+median,10000,10,0,0.0,54.49,accepted
+median,10000,20,0,0.0,54.49,accepted
+median,50000,1,0,0.0,200.1,accepted
+median,50000,5,0,0.0,200.1,accepted
+median,50000,10,0,0.0,200.1,accepted
+median,50000,20,0,0.0,200.1,accepted
+median,100000,1,0,0.0,300.45,accepted
+median,100000,5,0,0.0,300.45,accepted
+median,100000,10,0,0.0,300.45,accepted
+median,100000,20,0,0.0,300.45,accepted
+spot,10000,1,50000,1089.83,287.17,accepted
+spot,10000,5,50000,1089.83,287.17,accepted
+spot,10000,10,50000,1089.83,287.17,accepted
+spot,10000,20,50000,1089.83,287.17,accepted
+spot,50000,1,50000,2095.1,395.4,accepted
+spot,50000,5,50000,2095.1,395.4,accepted
+spot,50000,10,50000,2095.1,395.4,accepted
+spot,50000,20,50000,2095.1,395.4,accepted
+spot,100000,1,50000,3665.82,465.77,accepted
+spot,100000,5,50000,3665.82,465.77,accepted
+spot,100000,10,50000,3665.82,465.77,accepted
+spot,100000,20,50000,3665.82,465.77,accepted
+twap,10000,1,0,0.0,54.49,Price deviation is too big
+twap,10000,5,0,74.59,54.49,accepted
+twap,10000,10,0,146.77,54.49,accepted
+twap,10000,20,0,146.77,54.49,accepted
+twap,50000,1,0,0.0,200.1,Price deviation is too big
+twap,50000,5,0,0.0,200.1,Price deviation is too big
+twap,50000,10,0,873.42,200.1,accepted
+twap,50000,20,0,873.42,200.1,accepted
+twap,100000,1,0,0.0,300.45,Price deviation is too big
+twap,100000,5,0,0.0,300.45,Price deviation is too big
+twap,100000,10,0,2095.8,300.45,accepted
+twap,100000,20,0,2095.8,300.45,accepted

@@ -56,7 +56,6 @@ After setting the variable, you can run the deployment with the Sepolia network:
 npx hardhat ignition deploy --network sepolia ignition/modules/Counter.ts
 ```
 
-## Local oracle experiments
+## Experiments
 
-See the [core protocol handoff](docs/CORE_PROTOCOL_HANDOFF.md) for the baseline contracts and demo.
-See the [experiment notes](docs/EXPERIMENTS.md) to reproduce the measurements, borrowing comparison, and duration plots.
+See [docs/EXPERIMENTS.md](docs/EXPERIMENTS.md) to rerun them and [results/README.md](results/README.md) for the findings.

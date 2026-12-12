@@ -1,0 +1,22 @@
+{
+  "measurements_sha256": "1ee90d0ebe613bd9b33de90b363c1696a3ccbc0be233e4d8f6d1ec550ebf98fd",
+  "grid_attacks": 3120,
+  "demo_replay_attacks": 70,
+  "source_sha256": {
+    "contracts/MockERC20.sol": "c960f73f0adaa074ca080df3bac22fef76b2e2433a7e229b72a48a1d3fad6713",
+    "contracts/SimpleAMM.sol": "4887cf4079bb4251799ca79ecf738817d64f998e318df7108a49cb8648f77a9f",
+    "contracts/TwapOracle.sol": "8e710b93af136f512ba09dcbdfcbb25176796da6b0227efd26e52760bc92f3d1",
+    "contracts/OracleAdapter.sol": "f5edf847576e33b6a9645f7f3d417f9cb108247e011a0d0743fea581afb2df9e",
+    "contracts/ThreeMarketMedianOracle.sol": "96d8949933ea6bdeb6f371192b333f38fff0ff7c240236b7f57c82ce6a838fad",
+    "contracts/LendingProtocol.sol": "ed816705598750306c2703fa22fdc8f762062e84034cbc16c0a24fb0531c532e",
+    "contracts/SpotPriceOracle.sol": "b6b22462c7efac928c7e7882a9bfe068d23c8b823a241f95d9e312254af402e8",
+    "contracts/MockFlashLoan.sol": "18ed95c7e82c984ca24e281d24dccf433a6cef9e84aa9d04f5b7b26bde08f96e",
+    "contracts/AttackSimulation.sol": "5d364f7b78a4276f7eee928489915eb9ef29e0f2f8ee19f15a444cb6665e26c0",
+    "contracts/ExperimentAttacker.sol": "063bb33d1ac2d4651c271eaca9f7fe154a45d61a31516ba82ed593a2d1843e6a",
+    "contracts/interfaces/IPriceOracle.sol": "73cbdab40c9fc5d6c0705a513f24272a54a5c8a605f0f6d1476a87ada78660b1",
+    "scripts/securityExperiments.ts": "8206119e1273a821ca638a6659bc5c887f04430254b06f93455e75f6584eb0d2",
+    "experiments/config.json": "4dd15feeb6726a73c7de7cbc791f2924e2b51baf92913f9317652bfdc3ca132e",
+    "hardhat.config.ts": "fa98a3ded666ea5cfa7c8c37239826afd5d7ba844b5def8de7a672918cc43d46",
+    "package-lock.json": "545e6bc9f46ac0cb734a427a87601754e45612d8b15e5e7d11cf15bc4e79a476"
+  }
+}

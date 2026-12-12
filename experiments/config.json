@@ -1,0 +1,22 @@
+{
+  "maxAgeSeconds": 24,
+  "collateralCOL": "1000",
+  "ltvBps": 7000,
+  "referencePrice": "1",
+  "ammFeeBps": 30,
+  "lendingLiquidityMUSDC": "500000",
+  "poolDepths": [100000, 500000],
+  "windowSeconds": [60, 120, 240],
+  "thresholdBps": [500, 1000, 2000],
+  "baseline": { "windowSeconds": 120, "thresholdBps": 1000 },
+  "ordinary": { "borrowMUSDC": "300" },
+  "attacks": {
+    "flashFeeBps": 9,
+    "flashLiquidityMUSDC": "400000",
+    "attackerBufferMUSDC": "5000",
+    "prefundPerMarketMUSDC": [0, 10000, 50000, 100000],
+    "durationBlocks": [1, 5, 10, 20],
+    "flashMUSDC": [0, 1000, 10000, 50000],
+    "manipulatedMarkets": [1, 2]
+  }
+}

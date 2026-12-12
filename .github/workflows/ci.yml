@@ -32,38 +32,23 @@ jobs:
           cache-dependency-path: analysis/requirements.txt
       - run: npm ci
       - run: python -m pip install -r analysis/requirements.txt
-      - name: Compile and type-check
-        run: npm run check
-      - name: Contract and integration tests
-        run: npm test
-      - name: Reporting regression tests
-        run: python -m unittest discover -s analysis -p 'test_reports.py' -v
-      - name: Reproduce experiments and test their scripts
+      - name: Compile and test contracts
+        run: |
+          npm run check
+          npm test
+      - name: Rerun experiments and compare with saved data
+        run: |
+          python -m unittest discover -s analysis -v
+          npx hardhat run --no-compile scripts/compareOracles.ts
+          python analysis/compare_oracles.py
+          npx hardhat run --no-compile scripts/securityExperiments.ts
+          python analysis/security_report.py
+          git diff --exit-code -- '*.csv' '*.gz' '*.json'
+      - name: Baseline demo on a local node
         shell: bash
         run: |
           npx hardhat node --hostname 127.0.0.1 > hardhat-node.log 2>&1 &
-          node_pid=$!
-          trap 'kill "$node_pid" 2>/dev/null || true' EXIT
-          curl --fail --silent --show-error --retry 30 --retry-connrefused \
-            --retry-delay 1 --retry-max-time 30 \
-            -H 'Content-Type: application/json' \
-            --data '{"jsonrpc":"2.0","id":1,"method":"eth_chainId","params":[]}' \
-            http://127.0.0.1:8545
+          trap 'kill $! 2>/dev/null || true' EXIT
+          sleep 5
           npx hardhat run scripts/deployBaseline.ts --network localhost
           npx hardhat run scripts/demoBaseline.ts --network localhost
-          npx hardhat run scripts/measureBaseline.ts --network localhost
-          npx hardhat run scripts/compareOrdinaryBorrow.ts --network localhost
-          python -m unittest discover -s analysis -p 'test_workflow.py' -v
-          python analysis/baseline_report.py
-          python analysis/duration.py
-          npx hardhat run scripts/measureAvailability.ts
-          python analysis/availability.py
-      - name: Save results and node log
-        if: always()
-        uses: actions/upload-artifact@v7
-        with:
-          name: experiment-results-${{ github.sha }}
-          path: |
-            results/
-            hardhat-node.log
-          retention-days: 14

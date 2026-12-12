@@ -1,81 +1,44 @@
-# Experiment notes
+# Experiments
 
-The scripts use the existing contracts and deployment. Contract interfaces, baseline parameters, and screenshots are in the [protocol documentation](CORE_PROTOCOL_HANDOFF.md).
+Two scripts measure the three oracles (spot, TWAP + checks, three-market median) on a local Hardhat chain. Each case deploys fresh contracts from a snapshot, so cases never affect each other, and block timestamps are set explicitly (12 s between keeper updates), so reruns give identical data.
 
-## Borrowing availability
+## Run
 
-Run `npx hardhat run scripts/measureAvailability.ts`, then `python analysis/availability.py`. No separate node is needed. Results go to `results/availability/`: raw measurements, CSV, two charts and a SQLite archive.
-
-Both lenders start with equal collateral and funding. It checks stable prices, a price rise and missed observations. Settings in `experiments/settings.json` compare 60/120/240-second windows at 10% deviation, and 5/10/20% limits at a 120-second window. Observations are normally 12 seconds apart; maximum age is 24 seconds.
-
-The price-rise case assumes an independent reference rising from 1 to 1.20. A 10,000 mUSDC purchase moves the pool from 1 to about 1.20967. The 300 mUSDC request remains eligible. This models a legitimate change; it does not establish a real market price.
-
-Each run samples borrowing with `eth_call` every 12 seconds over 0–240 seconds. These calls create no debt. Separate transactions measure borrowing gas after recovery and observation gas. Exports include observation bounds, age and source revision; the selected TWAP interval can exceed the configured window.
-
-Run `python -m unittest analysis.test_workflow.AvailabilityTests -v` for recovery and repeatability checks. Rejection rates describe the sampled requests, not a population estimate. These results cover borrowing availability; security, capital/duration and liquidity comparisons remain separate. Regenerate final results from a clean commit.
-
-## Run locally
-
-Use Node.js 24, npm, and Python 3.9 or later. From the repository root, run:
+Node.js 22+ and Python 3.9+:
 
 ```sh
 npm ci
-npm run check
-npm test
-npx hardhat node
-```
-
-Leave the node running. In a second terminal at the repository root:
-
-```sh
-npx hardhat run scripts/deployBaseline.ts --network localhost
-npx hardhat run scripts/demoBaseline.ts --network localhost
-python3 analysis/baseline_report.py
-npx hardhat run scripts/measureBaseline.ts --network localhost
-npx hardhat run scripts/compareOrdinaryBorrow.ts --network localhost
-```
-
-Redeploy after restarting the node. Run measurement scripts one at a time on an idle local node; both restore their starting snapshot even on failure. The comparison uses read-only calls; the measurement script submits transactions for gas receipts.
-
-For the duration replay and Python tests (macOS or Linux):
-
-```sh
-python3 -m venv .venv
-. .venv/bin/activate
 python -m pip install -r analysis/requirements.txt
-python analysis/duration.py
+
+npx hardhat run scripts/compareOracles.ts          # ordinary market, ~20 s
+python analysis/compare_oracles.py
+
+npx hardhat run scripts/securityExperiments.ts     # attacks, ~1 min
+python analysis/security_report.py                 # results/security, attack-demos, tradeoff, runs.sqlite
+
+python -m unittest discover -s analysis
 ```
 
-Defaults in `experiments/settings.json`: 12-second blocks, a 120-second TWAP window, 5/10/20% deviation thresholds, and 1/5/10-block price changes.
+No separate node is needed; both scripts start their own chain. The Python step only reads the saved raw data, so it can be rerun on its own.
 
-## Results and limits
+## Setup
 
-| Output | Contents |
-| --- | --- |
-| `results/baseline/baseline.html` and `baseline.csv` | Five account states from the demo. The adjacent SQLite database archives each distinct export once. |
-| `results/baseline/receipts.json` | Transaction gas, block times, debt, borrowing limit, and excess debt. |
-| `results/baseline/ordinary-comparison.json` | Both lenders' read-only decisions, threshold, block, spot, TWAP, observation times, and source revision. |
-| `results/duration/` | Modeled quotes in CSV, a TWAP plot, and SQLite history with each run's configuration. |
+Same deployment as the baseline: 100k COL / 100k mUSDC pools (500k for the liquidity comparison), 0.3% swap fee, 500k mUSDC lending liquidity, 70% LTV, 1,000 COL collateral, 9 bps flash-loan fee. Max observation age is 24 s. All parameters are in `experiments/config.json`.
 
-Open the HTML and `results/duration/duration.png` for presentation. Files show the latest run; copy exports before rerunning if needed. SQLite retains previous runs.
+The reference price stays at 1 mUSDC/COL, so an honest borrower can take at most 700 mUSDC. Excess debt is anything above that. It measures how much the lender over-lent, not attacker profit.
 
-With 1,000 COL, an independent reference price of 1 mUSDC/COL, and 70% LTV, the reference limit is 700 mUSDC. Borrowing 300 produced zero excess debt and used 104,185 gas. Excess debt is borrowing above the reference limit, not realized profit or loss.
+## Ordinary market (`compareOracles.ts`)
 
-Both lenders accept ordinary borrowing at all three thresholds when spot = TWAP = 1. This one scenario does not establish a general false-rejection rate. The integrated test also checks a matched 50,000 mUSDC atomic attack: spot permits 300 mUSDC excess debt; protected rejects for price deviation and rolls back state.
+Seven scenarios (stable, ±20% rise/fall, regular trading, all updates paused, one source paused, a fixed 10k purchase) across 60/120/240 s windows, 5/10/20% tolerances and both pool sizes, plus a replay of 12 committed ETH/USD snapshots. Each run asks every lender for the same eligible 300 mUSDC loan every 12 s and records accept/reject, prices and gas.
 
-The Python replay supplies prices, starting with a full reference-price window. A 20% rise lasting 1/5/10 blocks gives peak TWAPs of 1.02/1.10/1.20. For a persistent rise to 1.20, the 10% deviation gate accepts at 60 seconds; TWAP is within 5% of the new reference at 84 seconds.
+## Attacks (`securityExperiments.ts`)
 
-The replay models integer deviation decisions; it does not exercise contract freshness/history checks. Capital sweeps, trading costs, realized losses, and the integrated multi-block scenario remain to be measured.
+The attacker optionally buys COL in one or two of the three pools and holds the price for 1/5/10/20 blocks (0/10k/50k/100k mUSDC per pool). It then takes a 0/1k/10k/50k flash loan through `ExperimentAttacker.sol`, buys, borrows as much as the lender allows, sells back and repays. Every combination runs against every oracle: 3,120 runs, including 60 with no manipulation as controls. Cost is the flash fee plus swap fees and slippage, including unwinding the held position.
 
-## Development checks
+The same script replays the attack demos with `AttackSimulation.sol` and the demo tests' setup, adding gas and excess debt to each.
 
-`npm run check` compiles and type-checks. `npm test` runs contract and integrated attack tests, including oracle boundaries. After the Python setup above, use the default experiment settings and run:
+## Limits
 
-```sh
-python -m unittest discover -s analysis -p 'test_reports.py' -v
-python -m unittest discover -s analysis -p 'test_workflow.py' -v
-```
-
-The workflow tests require the idle local node and deployment above. They temporarily change settings for rounding/failure cases and restore settings, outputs, and chain state. Do not use that node concurrently.
-
-CI runs these checks on pushes and pull requests, reproduces the demo, and saves downloadable results. It deploys only to its temporary local test chain.
+- No arbitrageurs, so a held price costs only fees. Real manipulation would cost more.
+- Success rates are shares of the tested grid, not probabilities.
+- Gas is from the local EVM with the default (unoptimized) compiler settings. Compare between oracles, not as real fees.
