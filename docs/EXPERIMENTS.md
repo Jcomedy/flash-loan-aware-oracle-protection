@@ -1,6 +1,18 @@
 # Experiment notes
 
-The scripts use the existing contracts and deployment. Contract interfaces, baseline parameters, and screenshots are in the [core protocol handoff](CORE_PROTOCOL_HANDOFF.md).
+The scripts use the existing contracts and deployment. Contract interfaces, baseline parameters, and screenshots are in the [protocol documentation](CORE_PROTOCOL_HANDOFF.md).
+
+## Borrowing availability
+
+Run `npx hardhat run scripts/measureAvailability.ts`, then `python analysis/availability.py`. No separate node is needed. Results go to `results/availability/`: raw measurements, CSV, two charts and a SQLite archive.
+
+Both lenders start with equal collateral and funding. It checks stable prices, a price rise and missed observations. Settings in `experiments/settings.json` compare 60/120/240-second windows at 10% deviation, and 5/10/20% limits at a 120-second window. Observations are normally 12 seconds apart; maximum age is 24 seconds.
+
+The price-rise case assumes an independent reference rising from 1 to 1.20. A 10,000 mUSDC purchase moves the pool from 1 to about 1.20967. The 300 mUSDC request remains eligible. This models a legitimate change; it does not establish a real market price.
+
+Each run samples borrowing with `eth_call` every 12 seconds over 0–240 seconds. These calls create no debt. Separate transactions measure borrowing gas after recovery and observation gas. Exports include observation bounds, age and source revision; the selected TWAP interval can exceed the configured window.
+
+Run `python -m unittest analysis.test_workflow.AvailabilityTests -v` for recovery and repeatability checks. Rejection rates describe the sampled requests, not a population estimate. These results cover borrowing availability; security, capital/duration and liquidity comparisons remain separate. Regenerate final results from a clean commit.
 
 ## Run locally
 
@@ -49,7 +61,7 @@ Open the HTML and `results/duration/duration.png` for presentation. Files show t
 
 With 1,000 COL, an independent reference price of 1 mUSDC/COL, and 70% LTV, the reference limit is 700 mUSDC. Borrowing 300 produced zero excess debt and used 104,185 gas. Excess debt is borrowing above the reference limit, not realized profit or loss.
 
-At `39faead`, the adapter rejected fresh quotes. After the freshness/history fixes, both lenders accept ordinary borrowing at all three thresholds when spot = TWAP = 1. This one scenario does not establish a general false-rejection rate. The integrated test also checks a matched 50,000 mUSDC atomic attack: spot permits 300 mUSDC excess debt; protected rejects for price deviation and rolls back state.
+Both lenders accept ordinary borrowing at all three thresholds when spot = TWAP = 1. This one scenario does not establish a general false-rejection rate. The integrated test also checks a matched 50,000 mUSDC atomic attack: spot permits 300 mUSDC excess debt; protected rejects for price deviation and rolls back state.
 
 The Python replay supplies prices, starting with a full reference-price window. A 20% rise lasting 1/5/10 blocks gives peak TWAPs of 1.02/1.10/1.20. For a persistent rise to 1.20, the 10% deviation gate accepts at 60 seconds; TWAP is within 5% of the new reference at 84 seconds.
 

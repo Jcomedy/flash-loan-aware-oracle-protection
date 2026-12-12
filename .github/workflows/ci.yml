@@ -56,6 +56,8 @@ jobs:
           python -m unittest discover -s analysis -p 'test_workflow.py' -v
           python analysis/baseline_report.py
           python analysis/duration.py
+          npx hardhat run scripts/measureAvailability.ts
+          python analysis/availability.py
       - name: Save results and node log
         if: always()
         uses: actions/upload-artifact@v7

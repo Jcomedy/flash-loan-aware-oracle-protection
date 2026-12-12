@@ -19,6 +19,7 @@ ignition/deployments/
 results/baseline-demo.json
 results/baseline/
 results/duration/
+results/availability/
 
 # Environment variables and secrets
 .env

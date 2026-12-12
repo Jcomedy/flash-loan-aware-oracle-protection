@@ -6,5 +6,7 @@
   "windowSeconds": 120,
   "thresholdBps": [500, 1000, 2000],
   "durationBlocks": [1, 5, 10],
-  "priceChangePercent": 20
+  "priceChangePercent": 20,
+  "windowChoicesSeconds": [60, 120, 240],
+  "maxAgeSeconds": 24
 }

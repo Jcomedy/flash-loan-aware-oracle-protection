@@ -100,5 +100,46 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(RECEIPTS.read_bytes() if RECEIPTS.exists() else None, previous)
 
 
+class AvailabilityTests(unittest.TestCase):
+    """The runner uses an isolated chain and checks time integrals and receipt debt."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.runs = []
+        output = ROOT / "results/availability/measurements.json"
+        original = output.read_bytes() if output.exists() else None
+        cls.addClassCleanup(WorkflowTests.restore_file, output, original)
+        for _ in range(2):
+            result = subprocess.run(["npx", "hardhat", "run", "scripts/measureAvailability.ts"],
+                                    cwd=ROOT, text=True, capture_output=True, timeout=120)
+            if result.returncode:
+                raise AssertionError(result.stdout + result.stderr)
+            cls.runs.append(json.loads(output.read_text())["runs"])
+
+    def test_decisions_and_recovery(self):
+        self.assertEqual(len(self.runs[0]), 11)
+        for run in self.runs[0]:
+            samples = run["samples"]
+            self.assertEqual([s["elapsed"] for s in samples], list(range(0, 241, 12)))
+            self.assertTrue(all(s["spotOutcome"] == "accepted" for s in samples))
+            rejected = [s["elapsed"] for s in samples if s["protectedOutcome"] != "accepted"]
+            if run["scenario"] == "stable":
+                self.assertEqual(rejected, [])
+            elif run["scenario"] == "missed_updates":
+                self.assertEqual(rejected, [24, 36])
+                self.assertEqual(samples[1]["age"], 24)
+            else:
+                expected = {(60, 1000): 36, (120, 1000): 60, (240, 1000): 120,
+                            (120, 500): 96, (120, 2000): 12}[(run["window"], run["threshold"])]
+                self.assertEqual(rejected, list(range(0, expected, 12)))
+            self.assertEqual({r["oracle"] for r in run["borrowReceipts"]}, {"spot", "protected"})
+
+    def test_measurements_repeat_without_wall_clock_metadata(self):
+        def values(runs):
+            return [[(s["elapsed"], s["spot"], s["twap"], s["age"], s["end"] - s["start"],
+                      s["spotOutcome"], s["protectedOutcome"]) for s in r["samples"]] for r in runs]
+        self.assertEqual(values(self.runs[0]), values(self.runs[1]))
+
+
 if __name__ == "__main__":
     unittest.main()
