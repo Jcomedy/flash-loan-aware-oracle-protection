@@ -1,0 +1,6 @@
+,spot,twap,median
+"Flash loan only (50k, one tx)",873.42,0.0,0.0
+50k held 1 block + flash,2095.1,0.0,0.0
+50k held 5 blocks + flash,2095.1,0.0,0.0
+50k held 10 blocks (= window),2095.1,873.42,0.0
+"Two pools, 50k each, 10 blocks",1440.69,873.42,873.42

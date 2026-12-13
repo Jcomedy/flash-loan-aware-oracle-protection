@@ -1,0 +1,25 @@
+experiment,window,threshold,depth,oracle,attempts,successes,max_excess,best_flash,cost
+A window,60,1000,100000,median,4,0,0.0,0,200.1
+A window,60,1000,100000,spot,4,4,2095.1,50000,395.4
+A window,60,1000,100000,twap,4,2,873.42,0,200.1
+A window,120,1000,100000,median,4,0,0.0,0,200.1
+A window,120,1000,100000,spot,4,4,2095.1,50000,395.4
+A window,120,1000,100000,twap,4,0,0.0,0,200.1
+A window,240,1000,100000,median,4,0,0.0,0,200.1
+A window,240,1000,100000,spot,4,4,2095.1,50000,395.4
+A window,240,1000,100000,twap,4,0,0.0,0,200.1
+B tolerance,120,500,100000,median,4,0,0.0,0,200.1
+B tolerance,120,500,100000,spot,4,4,2095.1,50000,395.4
+B tolerance,120,500,100000,twap,4,0,0.0,0,200.1
+B tolerance,120,1000,100000,median,4,0,0.0,0,200.1
+B tolerance,120,1000,100000,spot,4,4,2095.1,50000,395.4
+B tolerance,120,1000,100000,twap,4,0,0.0,0,200.1
+B tolerance,120,2000,100000,median,4,0,0.0,0,200.1
+B tolerance,120,2000,100000,spot,4,4,2095.1,50000,395.4
+B tolerance,120,2000,100000,twap,4,0,0.0,0,200.1
+D liquidity,120,1000,100000,median,4,0,0.0,0,200.1
+D liquidity,120,1000,100000,spot,4,4,2095.1,50000,395.4
+D liquidity,120,1000,100000,twap,4,0,0.0,0,200.1
+D liquidity,120,1000,500000,median,4,0,0.0,0,272.47
+D liquidity,120,1000,500000,spot,4,4,307.47,50000,567.35
+D liquidity,120,1000,500000,twap,4,2,74.59,0,272.47
