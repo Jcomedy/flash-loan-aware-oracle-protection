@@ -375,7 +375,7 @@ describe("ThreeMarketDefenseDemo", function () {
       0n
     ]);
 
-    console.log("\n========== DEMO 2 ==========");
+    console.log("\n===== DEMO III: SUSTAINED ATTACK =====");
     console.log("MATCHED SUSTAINED ATTACK");
     console.log("Attacked AMM TWAP:",
       ethers.formatUnits(attackedTwap, 18));

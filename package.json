@@ -5,7 +5,10 @@
   "main": "index.js",
   "scripts": {
     "test": "hardhat test",
-    "check": "hardhat compile && tsc --noEmit"
+    "check": "hardhat compile && tsc --noEmit",
+    "demo1": "hardhat test mocha --grep \"lets the baseline attack overborrow\"",
+    "demo2": "hardhat test mocha --grep \"rejects the same attack for price deviation\"",
+    "demo3": "hardhat test mocha --grep \"three-way matched attack\""
   },
   "keywords": [],
   "author": "",

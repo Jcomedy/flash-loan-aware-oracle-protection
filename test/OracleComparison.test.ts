@@ -73,6 +73,14 @@ describe("Matched spot and protected lending", function () {
         expect(EXCESSIVE_BORROW - REFERENCE_LIMIT).to.equal(300n * UNIT);
         expect(await flashLender.availableLiquidity()).to.equal(FLASH_LIQUIDITY + fee);
         expect(await usdc.balanceOf(spot.attack)).to.be.greaterThan(0n);
+        const debt = await spot.lender.debts(spot.attack);
+        console.log("\n===== DEMO I: BASELINE ATTACK =====");
+        console.log("Flash loan:", ethers.formatEther(FLASH_AMOUNT));
+        console.log("Safe limit:", ethers.formatEther(REFERENCE_LIMIT));
+        console.log("Actual debt:", ethers.formatEther(debt));
+        console.log("Excess credit:", ethers.formatEther(debt - REFERENCE_LIMIT));
+        console.log("Flash fee repaid:", ethers.formatEther(fee));
+        console.log("===================================\n");
     });
 
     it("rejects the same attack for price deviation and rolls back all balances", async function () {
@@ -94,5 +102,12 @@ describe("Matched spot and protected lending", function () {
         expect(await flashLender.availableLiquidity()).to.equal(FLASH_LIQUIDITY);
         expect(await usdc.balanceOf(attack)).to.equal(0n);
         expect(await collateral.balanceOf(attack)).to.equal(0n);
+        console.log("\n===== DEMO II: TWAP PROTECTION =====");
+        console.log("Flash loan:", ethers.formatEther(FLASH_AMOUNT));
+        console.log("Attempted borrowing:", ethers.formatEther(EXCESSIVE_BORROW));
+        console.log("Rejection: Price deviation is too big");
+        console.log("Final debt:", ethers.formatEther(await lender.debts(attack)));
+        console.log("Transaction: REVERTED");
+        console.log("====================================\n");
     });
 });
