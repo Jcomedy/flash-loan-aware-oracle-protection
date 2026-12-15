@@ -12,6 +12,15 @@ flowchart TD
         data --> replay
     end
 
+    subgraph stress["Local Hardhat stress tests"]
+        runner["Demo or experiment runner"]
+        sim["AttackSimulation or ExperimentAttacker"]
+        flash["MockFlashLoan"]
+        runner -->|"Starts test case"| sim
+        flash -->|"Temporary mUSDC"| sim
+        sim -->|"Repayment + fee"| flash
+    end
+
     subgraph pools["Local simulated markets"]
         A["Pool A · SimpleAMM"]
         B["Pool B · SimpleAMM"]
@@ -36,9 +45,18 @@ flowchart TD
     TB --> median
     TC --> median
 
-    spot -->|"Spot price"| L1["Baseline lender"]
-    adapter -->|"Validated TWAP A"| L2["Single-pool protected lender"]
-    median -->|"Validated median of A, B, C"| L3["Three-market protected lender"]
+    subgraph lenders["Local lending instances"]
+        L1["Baseline lender"]
+        L2["Single-pool protected lender"]
+        L3["Three-market protected lender"]
+    end
+
+    spot -->|"Spot price"| L1
+    adapter -->|"Validated TWAP A"| L2
+    median -->|"Validated median of A, B, C"| L3
+
+    sim -.->|"Simulated trades in selected pools"| pools
+    sim -.->|"Borrow request to lender under test"| lenders
 ```
 
 ## How historical ETH prices enter the simulation
