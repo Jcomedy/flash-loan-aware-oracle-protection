@@ -1,42 +1,56 @@
-# System Architecture
+# System architecture
 
-Both lending instances use the same tokens, AMM, and 70% loan-to-value rule. Each has its own collateral balances, debts, and lending liquidity. The arrows show how prices reach each lender.
+The project compares three oracle policies on local Hardhat. The baseline lender uses one pool’s spot price. The single-pool protected lender uses that pool’s time-weighted average price (TWAP) with freshness and deviation checks. The enhanced lender uses the median of three TWAPs, each calculated from a separate pool trading the same two tokens. All three configurations use the same lending contract and 70% loan-to-value rule.
 
 ```mermaid
 flowchart TD
-    trader["Trader"]
-    runner["Hardhat experiment script"]
-    borrower["Borrower"]
-
-    subgraph market["Shared market on local Hardhat"]
-        amm["SimpleAMM<br/>Initial reserves: 100,000 COL and 100,000 mUSDC<br/>Swap fee: 0.30%"]
-        spot["Current spot price<br/>mUSDC reserve / COL reserve"]
-        history["Saved observations<br/>Timestamp and cumulative price"]
-        amm -->|"Reads current reserves"| spot
-        amm -->|"Saves an observation when requested"| history
+    subgraph inputs["Historical ETH/USD replay inputs"]
+        feeds["Coinbase · Kraken · Chainlink"]
+        data["Saved ETH/USD observations<br/>eth-three-sources.json"]
+        replay["Hardhat replay runner<br/>One target price per pool per timestamp"]
+        feeds -->|"Fetch and align off-chain"| data
+        data --> replay
     end
 
-    trader -->|"Swaps COL and mUSDC"| amm
-    runner -->|"Calls recordObservation()"| amm
-
-    subgraph baseline["Baseline lending"]
-        spotOracle["SpotPriceOracle"]
-        baselineLender["LendingProtocol<br/>Initial liquidity: 500,000 mUSDC"]
-        spotOracle -->|"Returns spot price"| baselineLender
+    subgraph pools["Local simulated markets"]
+        A["Pool A · SimpleAMM"]
+        B["Pool B · SimpleAMM"]
+        C["Pool C · SimpleAMM"]
+        TA["TWAP A"]
+        TB["TWAP B"]
+        TC["TWAP C"]
+        A -->|"Cumulative observations"| TA
+        B -->|"Cumulative observations"| TB
+        C -->|"Cumulative observations"| TC
     end
 
-    subgraph protected["Protected lending"]
-        twap["TwapOracle<br/>Averages price over at least 120 seconds"]
-        adapter["OracleAdapter<br/>Maximum observation age: 24 seconds<br/>Maximum deviation from TWAP: 10%"]
-        protectedLender["LendingProtocol<br/>Initial liquidity: 500,000 mUSDC"]
-        twap -->|"TWAP and latest observation timestamp"| adapter
-        adapter -->|"Returns TWAP or reverts"| protectedLender
-    end
+    replay -->|"Coinbase target"| A
+    replay -->|"Kraken target"| B
+    replay -->|"Chainlink target"| C
 
-    spot --> spotOracle
-    spot -->|"Current price for deviation check"| adapter
-    history -->|"Two cumulative price observations"| twap
+    A -->|"Current reserve price"| spot["SpotPriceOracle"]
+    A -->|"Current reserve price"| adapter["OracleAdapter"]
+    TA -->|"Price and timestamp"| adapter
 
-    borrower -->|"Deposits COL and borrows mUSDC"| baselineLender
-    borrower -->|"Deposits COL and borrows mUSDC"| protectedLender
+    TA --> median["ThreeMarketMedianOracle"]
+    TB --> median
+    TC --> median
+
+    spot -->|"Spot price"| L1["Baseline lender"]
+    adapter -->|"Validated TWAP A"| L2["Single-pool protected lender"]
+    median -->|"Validated median of A, B, C"| L3["Three-market protected lender"]
 ```
+
+## How historical ETH prices enter the simulation
+
+The [data collection script](../scripts/fetchThreeEthSources.mjs) aligns Coinbase, Kraken, and Chainlink ETH/USD observations and saves them to the [three-source dataset](../data/eth-three-sources.json). The [replay test](../test/ETHThreeSourceReplay.test.ts) seeds each local pool at its source’s starting price. For each later observation, the runner uses simulated token swaps to move that pool toward its recorded target and saves a cumulative price observation. Each TWAP therefore reflects the **local pool’s price history**. The external data supplies targets; the local contracts supply the prices used in lending. The diagram shows the three policies compared across the project. Individual experiments can deploy a subset.
+
+## How the lending decision changes
+
+| Policy | Price used for collateral valuation | Acceptance rule |
+| --- | --- | --- |
+| Spot | Pool A’s current mUSDC price per unit of collateral | The pool must return a valid positive price. |
+| Single-pool TWAP | Pool A’s TWAP | The observation history must cover the window, the latest observation must be fresh, and spot must be within the configured deviation from TWAP. |
+| Three-market median | Middle value after sorting TWAPs A, B, and C | All three TWAPs must be available, positive, and fresh. At least one adjacent pair of sorted prices must agree within the configured tolerance. |
+
+One outlying quote can leave the median unchanged when the other two sources agree. A stale source causes the median oracle to reject the read even if the other two agree. When an oracle rejects a price, the lender reverts the borrow before issuing funds. Each lending instance maintains its own collateral, debt, and available liquidity.
