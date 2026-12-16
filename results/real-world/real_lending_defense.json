@@ -1,0 +1,24 @@
+{
+  "forkBlock": 14506358,
+  "historicalBorrowTx": "0x600373f67521324c8068cfd025f121a0843d57ec813411661b07edc5ff781842",
+  "originalBorrowingSucceeded": true,
+  "originalBorrowEvents": [
+    {
+      "market": "0x7Fcb7DAC61eE35b3D4a51117A7c58D53f0a8a670",
+      "amount": "3999669029654761043260989"
+    },
+    {
+      "market": "0x697b4acAa24430F254224eB794d2a85ba1Fa1FB8",
+      "amount": "1588263719446159096974"
+    },
+    {
+      "market": "0x17786f3813E6bA35343211bd8Fe18EC4de14F28b",
+      "amount": "9403071805"
+    }
+  ],
+  "defensiveOracleInstalled": true,
+  "directPriceGuardRejected": true,
+  "protectedBorrowingSucceeded": false,
+  "protectedFailure": "VM Exception while processing transaction: reverted with reason string 'ORACLE_DEVIATION'",
+  "caveat": "Hypothetical authorized oracle replacement on a local mainnet fork"
+}

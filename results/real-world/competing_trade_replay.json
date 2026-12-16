@@ -1,0 +1,18 @@
+{
+  "historicalTx": "0x7a7ebe24dcccef3caefc6c5f1c0e3584f4fe06bef9b3e5a59cde94f9d1f2725d",
+  "forkBlock": 14506358,
+  "replaySuccessful": true,
+  "originalSenderImpersonated": true,
+  "gasFundedLocally": true,
+  "oracleBeforeUsd": "393.883528676571183424",
+  "oracleAfterUsd": "20926.791034009538953802",
+  "historicalQuote": {
+    "priceUsd": 395.397153351833,
+    "lastUpdatedAgo": 15
+  },
+  "startingPrice": 5.998243255315418,
+  "endingPrice": 0.21750403466540755,
+  "invSold": "245.675516747639748743",
+  "wethReceived": "280.111485467478137944",
+  "gasUsed": "308783"
+}

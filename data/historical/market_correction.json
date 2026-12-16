@@ -1,0 +1,1476 @@
+{
+  "events": [
+    {
+      "block": 14506358,
+      "transaction": "0x20a6dcff06a791a7f8be9f423053ce8caee3f9eecc31df32445fc98d4ccd8365",
+      "event": "Sync",
+      "logIndex": 16
+    },
+    {
+      "block": 14506358,
+      "transaction": "0x20a6dcff06a791a7f8be9f423053ce8caee3f9eecc31df32445fc98d4ccd8365",
+      "event": "Swap",
+      "logIndex": 17,
+      "amount0In": "0.0",
+      "amount1In": "300.0",
+      "amount0Out": "374.385477084842174221",
+      "amount1Out": "0.0"
+    },
+    {
+      "block": 14506359,
+      "transaction": "0x7a7ebe24dcccef3caefc6c5f1c0e3584f4fe06bef9b3e5a59cde94f9d1f2725d",
+      "event": "Sync",
+      "logIndex": 10
+    },
+    {
+      "block": 14506359,
+      "transaction": "0x7a7ebe24dcccef3caefc6c5f1c0e3584f4fe06bef9b3e5a59cde94f9d1f2725d",
+      "event": "Swap",
+      "logIndex": 11,
+      "amount0In": "245.675516747639748743",
+      "amount1In": "0.0",
+      "amount0Out": "0.0",
+      "amount1Out": "280.111485467478137944"
+    },
+    {
+      "block": 14506359,
+      "transaction": "0x600373f67521324c8068cfd025f121a0843d57ec813411661b07edc5ff781842",
+      "event": "Sync",
+      "logIndex": 35
+    },
+    {
+      "block": 14506359,
+      "transaction": "0xb4a5f0738418484ef9b06900d74690460f29f5d778e26b3206ba0f248abe3c29",
+      "event": "Sync",
+      "logIndex": 62
+    },
+    {
+      "block": 14506359,
+      "transaction": "0xe3db5e01858dfb359ef811be736570792fa3dc3ac32848a40dfa057c6695cad8",
+      "event": "Sync",
+      "logIndex": 82
+    },
+    {
+      "block": 14506359,
+      "transaction": "0x5ff508b7677322f26c56dc4d2484556d9be4bfa3dd00ab475b4a200536c5da43",
+      "event": "Sync",
+      "logIndex": 102
+    },
+    {
+      "block": 14506359,
+      "transaction": "0x59aa782d8e6b2def3f42e36baad35c56fd0d644fafe4caec267ee47f3f777528",
+      "event": "Sync",
+      "logIndex": 122
+    },
+    {
+      "block": 14506359,
+      "transaction": "0xc81beed08c9277906fa525d1dcdf76cc68ec1bd1d5961f4090e8121f79ac4aff",
+      "event": "Sync",
+      "logIndex": 142
+    },
+    {
+      "block": 14506359,
+      "transaction": "0x5501ef508a184d68c87033c68c6f55871c540dfd500f87f15770af382115050e",
+      "event": "Sync",
+      "logIndex": 162
+    },
+    {
+      "block": 14506359,
+      "transaction": "0x14dbbdcd88bf2d44414e384780e7add46fbb9db99aaa60a15b7bf6a06cf9a987",
+      "event": "Sync",
+      "logIndex": 182
+    },
+    {
+      "block": 14506359,
+      "transaction": "0x7777a8b1d6d74c1bf12df848e0047fb9639c3b64fc449bda839897f7d848f28e",
+      "event": "Sync",
+      "logIndex": 202
+    },
+    {
+      "block": 14506359,
+      "transaction": "0x6f8ae1bfe656a0d87367838fe947bbed37e2d18ebff42604e7c2ab673cbad2cb",
+      "event": "Sync",
+      "logIndex": 223
+    },
+    {
+      "block": 14506359,
+      "transaction": "0x4e33c1b77c5d9561cf8836d2e3ad5235df96ee80b7f1e633cafa6c8ff07e1f39",
+      "event": "Sync",
+      "logIndex": 244
+    },
+    {
+      "block": 14506359,
+      "transaction": "0xc022d832c300e79ba5b22db8b99dc9391388ee75cd58cde58474ded7757354d1",
+      "event": "Sync",
+      "logIndex": 264
+    },
+    {
+      "block": 14506359,
+      "transaction": "0x9a2021ed0b5d848c9f40a45c07da80b000e918514b70c6715577b8883a55f480",
+      "event": "Sync",
+      "logIndex": 286
+    },
+    {
+      "block": 14506359,
+      "transaction": "0x44bfe2249bf2c38b7c444c63ceac6ba80fcbda9437693d1c3cbadb2f060897d0",
+      "event": "Sync",
+      "logIndex": 306
+    },
+    {
+      "block": 14506359,
+      "transaction": "0xf1bfb1709c4f894b71b7476458106223c95ed5c01dafe75018d19e1febbc5631",
+      "event": "Sync",
+      "logIndex": 326
+    },
+    {
+      "block": 14506359,
+      "transaction": "0x841c6e94e6a60723774fc467def213a31f983b7c3ab95938698f99055d12fe67",
+      "event": "Sync",
+      "logIndex": 346
+    },
+    {
+      "block": 14506359,
+      "transaction": "0xd26b45651b91a8a531b8c2d9f98d6f88230a7228185c72497ece5f1179fdd075",
+      "event": "Sync",
+      "logIndex": 366
+    },
+    {
+      "block": 14506359,
+      "transaction": "0x7e9dad00dbafe0b77f7d23d68183554652ca336dd4107c83f2b07b3d4dd3c433",
+      "event": "Sync",
+      "logIndex": 386
+    },
+    {
+      "block": 14506359,
+      "transaction": "0x565ea330461143cae18fc598a09be8176672cb9a3edcafaa95aaee15087ee19a",
+      "event": "Sync",
+      "logIndex": 406
+    },
+    {
+      "block": 14506359,
+      "transaction": "0x18cd440b1584f69831a153ba4af6cead2339c252e2e8e192161802575810fc85",
+      "event": "Sync",
+      "logIndex": 426
+    },
+    {
+      "block": 14506359,
+      "transaction": "0x8a204ff172e2aea91b56d055f2b3257f157e369ac4aa8960087b78acc4f490ea",
+      "event": "Sync",
+      "logIndex": 446
+    },
+    {
+      "block": 14506359,
+      "transaction": "0xa6dc98c2cbbbf08563e3d971bade6b7c9f3ddba148755c1c5a1bbd1e4374fec5",
+      "event": "Sync",
+      "logIndex": 466
+    },
+    {
+      "block": 14506359,
+      "transaction": "0x15a9a186ff9665ee67068b847ac98cb8bae4a4c05c70d6f00592c31039c0b0e6",
+      "event": "Sync",
+      "logIndex": 486
+    },
+    {
+      "block": 14506359,
+      "transaction": "0x15a28c9cc2d6d8d733551fe1da4973ef059c4526b3ea9857184f8d48ddc346f7",
+      "event": "Sync",
+      "logIndex": 506
+    },
+    {
+      "block": 14506359,
+      "transaction": "0xf32d575fe636cb1a49f77f8b673e0bcfa2a0e8a49533058fcaf14e0ed972527f",
+      "event": "Sync",
+      "logIndex": 526
+    },
+    {
+      "block": 14506360,
+      "transaction": "0xfc976631025f6804ba014f19467bff6bfdb83841561ef09e2c0a4c90add5d858",
+      "event": "Sync",
+      "logIndex": 3
+    },
+    {
+      "block": 14506360,
+      "transaction": "0xfed298f6b92cd51129c8cdb457c272201990ffc2c2c2e25b054b1e181015c8c1",
+      "event": "Sync",
+      "logIndex": 23
+    },
+    {
+      "block": 14506360,
+      "transaction": "0xed1796d4e4077ce8c3137ea44ef9e72ad399ab4b4291e82bc6d1f926c534ab4a",
+      "event": "Sync",
+      "logIndex": 37
+    },
+    {
+      "block": 14506360,
+      "transaction": "0x583b87ac4ed6d2cb5e7f09e90bb52abaa1d6bd127762ce3f8036838dc17f9c98",
+      "event": "Sync",
+      "logIndex": 51
+    },
+    {
+      "block": 14506360,
+      "transaction": "0x4dfcf54c00a20c0dbde96f0f8ffe09e974e43731b42b402a27b376270915782c",
+      "event": "Sync",
+      "logIndex": 65
+    },
+    {
+      "block": 14506360,
+      "transaction": "0xb53de74479df5191634956db79b9c9db948797a0289b2c46f4f7fd3c5decdd4c",
+      "event": "Sync",
+      "logIndex": 79
+    },
+    {
+      "block": 14506360,
+      "transaction": "0xaac0e042671a2648ac7b48fb3b6cb42a3c7eb3f4168220c0598195a10ab4e449",
+      "event": "Sync",
+      "logIndex": 93
+    },
+    {
+      "block": 14506360,
+      "transaction": "0xb833ece12213d2c3109ff147a39ea3288c20e7eaa534d7ca69e3de119ce1a8b1",
+      "event": "Sync",
+      "logIndex": 107
+    },
+    {
+      "block": 14506360,
+      "transaction": "0xf002ef2b45844fe69ed058e2753a69fd99b11b17932706455cc3caef58aefeb7",
+      "event": "Sync",
+      "logIndex": 121
+    },
+    {
+      "block": 14506360,
+      "transaction": "0x8b86a758e620214cb551047b0ef87ff3eea1f1f3c1c47781dd7e34b8531bc124",
+      "event": "Sync",
+      "logIndex": 135
+    },
+    {
+      "block": 14506360,
+      "transaction": "0x02e2fcf9e971d32da8ae6023796c7b064d4463edd10ef68469946c622a90a219",
+      "event": "Sync",
+      "logIndex": 149
+    },
+    {
+      "block": 14506360,
+      "transaction": "0x2321fb2893158ea4fb0b97b5dd1d7ab97bdfe4c6ca697e9c3f56c92e0c763c32",
+      "event": "Sync",
+      "logIndex": 163
+    },
+    {
+      "block": 14506360,
+      "transaction": "0x69ff3fd01cc6af616d62ad2924b3c511c06f06309f2351cd694744e83adb9d59",
+      "event": "Sync",
+      "logIndex": 177
+    },
+    {
+      "block": 14506360,
+      "transaction": "0x0263549bc12edf5e2a2f3f64802441af188cb94ec6cdfb2b76361b343ba41188",
+      "event": "Sync",
+      "logIndex": 191
+    },
+    {
+      "block": 14506360,
+      "transaction": "0x94ee5563af3939d5befad9e111e388ee31fc69b349c303583e244da57e7f2481",
+      "event": "Sync",
+      "logIndex": 205
+    },
+    {
+      "block": 14506360,
+      "transaction": "0x140e2096ffd442c1a3a3aea98a714e12635b37537a36ec3f2ac4bccbecbb7e53",
+      "event": "Sync",
+      "logIndex": 219
+    },
+    {
+      "block": 14506360,
+      "transaction": "0xa23de219ce8f6b23333442772fb20f076271abdabdb261a91227d23cfbe94195",
+      "event": "Sync",
+      "logIndex": 233
+    },
+    {
+      "block": 14506360,
+      "transaction": "0xbf48338a7d5906741c4195cd6e9f9b3f57410126c3f7069306bbdcbd02450dfe",
+      "event": "Sync",
+      "logIndex": 247
+    },
+    {
+      "block": 14506360,
+      "transaction": "0x5e74521787f34b49421e1f53b6a18fc35c3f352fe46869d4be637b841fc1313b",
+      "event": "Sync",
+      "logIndex": 261
+    },
+    {
+      "block": 14506360,
+      "transaction": "0xe6319c792ac10181cd13b3db7c3073bfe087a983845bcfb357d360f86fc1f9c9",
+      "event": "Sync",
+      "logIndex": 275
+    },
+    {
+      "block": 14506360,
+      "transaction": "0x5a55b6eac37c07db0fc6f4f0b092f60c7e3a6859e3107cbd09fade2f086baabb",
+      "event": "Sync",
+      "logIndex": 289
+    },
+    {
+      "block": 14506360,
+      "transaction": "0xf996fc179de83606bb8b70d36486293d7a6fc6a04a5e6967ae74b397e0ed0ce9",
+      "event": "Sync",
+      "logIndex": 303
+    },
+    {
+      "block": 14506360,
+      "transaction": "0x3b4ef929ac1ef01d5f3024884b112ed11110c10b739d41a61663950291418eb3",
+      "event": "Sync",
+      "logIndex": 317
+    },
+    {
+      "block": 14506360,
+      "transaction": "0x670098fc2d709e35546f4683ded0e76418416048af554913e6d2ce2d39581d0d",
+      "event": "Sync",
+      "logIndex": 331
+    },
+    {
+      "block": 14506360,
+      "transaction": "0x9cf0d751768841e5a3a2fc712d20e842b55bcf48c67e2620105da6ae09712a42",
+      "event": "Sync",
+      "logIndex": 345
+    },
+    {
+      "block": 14506360,
+      "transaction": "0x19b98a06918b457a176cbc30d8deaa6446937c48f5969cb56bb7cd3bba89470f",
+      "event": "Sync",
+      "logIndex": 359
+    },
+    {
+      "block": 14506360,
+      "transaction": "0xa116b3133802c33128e51e5b50b022a36360ee6c84b533f674b0ca0066607484",
+      "event": "Sync",
+      "logIndex": 373
+    },
+    {
+      "block": 14506360,
+      "transaction": "0x7e12cd7b8c5c9fa5b614f0ce8593b37b9a6806c521825fefccf95a8503c85660",
+      "event": "Sync",
+      "logIndex": 387
+    },
+    {
+      "block": 14506360,
+      "transaction": "0x075e5b80c2282f61dd83fc327bdc1e49ccbc3e3d9c52a546183fe2886b7e51bd",
+      "event": "Sync",
+      "logIndex": 401
+    },
+    {
+      "block": 14506360,
+      "transaction": "0x190d2dfee0f126a6125c2a84654c4b3a801ae75ad5277cae42db96e085405eb7",
+      "event": "Sync",
+      "logIndex": 415
+    },
+    {
+      "block": 14506360,
+      "transaction": "0x1de0dd2ba4f5bd07e2615514143a1371db9ab62a39b2d199e8d71699f1dc9df3",
+      "event": "Sync",
+      "logIndex": 429
+    },
+    {
+      "block": 14506361,
+      "transaction": "0xc723277ab46640166ac51f4a121789b5173e36412c5545e3362165e1c6b74c61",
+      "event": "Sync",
+      "logIndex": 2
+    },
+    {
+      "block": 14506361,
+      "transaction": "0xc723277ab46640166ac51f4a121789b5173e36412c5545e3362165e1c6b74c61",
+      "event": "Swap",
+      "logIndex": 3,
+      "amount0In": "0.0",
+      "amount1In": "20.0",
+      "amount0Out": "70.401842512293267444",
+      "amount1Out": "0.0"
+    },
+    {
+      "block": 14506361,
+      "transaction": "0xc61c0f9438a5911e8ab17a9c7bc721064cd6b123de6c68ff6c5819eb751a7f9b",
+      "event": "Sync",
+      "logIndex": 9
+    },
+    {
+      "block": 14506361,
+      "transaction": "0xc61c0f9438a5911e8ab17a9c7bc721064cd6b123de6c68ff6c5819eb751a7f9b",
+      "event": "Swap",
+      "logIndex": 10,
+      "amount0In": "65.789049135911439818",
+      "amount1In": "0.0",
+      "amount0Out": "0.0",
+      "amount1Out": "18.890096336868247848"
+    },
+    {
+      "block": 14506361,
+      "transaction": "0xe8a15441bf7fd5907400201a34436420051845c573d724321fdb19ddb2e29b7c",
+      "event": "Sync",
+      "logIndex": 38
+    },
+    {
+      "block": 14506361,
+      "transaction": "0x355061250f535fd01a45e57e6f970d58d8bb5ba03664d2f43d4280c7d33916d9",
+      "event": "Sync",
+      "logIndex": 58
+    },
+    {
+      "block": 14506361,
+      "transaction": "0x8358d02f9af82cafff9ffc4896359d91e0088cadfb6e2b6ee1ae907d1207788e",
+      "event": "Sync",
+      "logIndex": 72
+    },
+    {
+      "block": 14506361,
+      "transaction": "0x212ca97340fd11e699bbe6958c26369f9ce00b5cb391beeffbe1e09544011d9e",
+      "event": "Sync",
+      "logIndex": 86
+    },
+    {
+      "block": 14506361,
+      "transaction": "0xd4d914da165db21690a49d03a5216baa2e4a72aa56b1721a97568b7645d1c216",
+      "event": "Sync",
+      "logIndex": 100
+    },
+    {
+      "block": 14506361,
+      "transaction": "0xdf25f2f55415266f09d9c493f56c6f71f3264fa1e3db42e78e1f8207946103e4",
+      "event": "Sync",
+      "logIndex": 114
+    },
+    {
+      "block": 14506361,
+      "transaction": "0x82fba6d4c78e8881798ec01eb6d59141eac2d924403607b25a19e6d35ad0d729",
+      "event": "Sync",
+      "logIndex": 128
+    },
+    {
+      "block": 14506361,
+      "transaction": "0x7a9974bd03dba7beff5a88621028ce6b1d6187d309294c8d362627e02c10aacb",
+      "event": "Sync",
+      "logIndex": 142
+    },
+    {
+      "block": 14506361,
+      "transaction": "0x756431f0f04806df5b7100b2a280e10500b23e080277f85c1843a11e7ae2b774",
+      "event": "Sync",
+      "logIndex": 156
+    },
+    {
+      "block": 14506361,
+      "transaction": "0x8d7dcbe2153a6a5ed2721bdffda21e197a87f6ab69e1deb20a904720af277819",
+      "event": "Sync",
+      "logIndex": 170
+    },
+    {
+      "block": 14506361,
+      "transaction": "0x2d3349856d2d0ce378c0629ad53e9daf27cebde23dfc5979d54948740eda8886",
+      "event": "Sync",
+      "logIndex": 184
+    },
+    {
+      "block": 14506361,
+      "transaction": "0x86680865c7171a3b8bd05a2a779d03c0223696a348215edfb3a70461acb01aaf",
+      "event": "Sync",
+      "logIndex": 198
+    },
+    {
+      "block": 14506361,
+      "transaction": "0x492206f27e7986a1d68466a1fd770439da847a3178c0c9842094d1e18fb4cde3",
+      "event": "Sync",
+      "logIndex": 212
+    },
+    {
+      "block": 14506361,
+      "transaction": "0x36af6c68eb2702a701acc61b5e4a89452451bb3887c19fca2e6471c6f03da998",
+      "event": "Sync",
+      "logIndex": 226
+    },
+    {
+      "block": 14506361,
+      "transaction": "0xa634a4e9390dd90e665ee4997bd6d3241da9878315de890d1f9a55793394cd01",
+      "event": "Sync",
+      "logIndex": 240
+    },
+    {
+      "block": 14506361,
+      "transaction": "0x71c930059353ff077ca8af9ef4cc75c1385008b1c5a6226451285c0a78237eb2",
+      "event": "Sync",
+      "logIndex": 254
+    },
+    {
+      "block": 14506361,
+      "transaction": "0xb8d1ea2507b8266700c8a5afa0bd60d3878c136c714801387cf7f8cb1ffe714a",
+      "event": "Sync",
+      "logIndex": 268
+    },
+    {
+      "block": 14506361,
+      "transaction": "0x4cc5de07245ba4a48505ecc442bb05264c97b5d95d08858c42fc9836ff73272f",
+      "event": "Sync",
+      "logIndex": 282
+    },
+    {
+      "block": 14506361,
+      "transaction": "0xdfdbfd42f6f712566c577cccd7849043cd5c9fcc16b3bdcbd314336509cc6137",
+      "event": "Sync",
+      "logIndex": 296
+    },
+    {
+      "block": 14506361,
+      "transaction": "0xdf0f678701bd721e4236058be7c9000f6c532c0fc6bae8ad0bad67baf524000d",
+      "event": "Sync",
+      "logIndex": 310
+    },
+    {
+      "block": 14506361,
+      "transaction": "0xdb986a31cbee006a02187b9a489d5969cf06288e003774f5fc97baf2972454b8",
+      "event": "Sync",
+      "logIndex": 324
+    },
+    {
+      "block": 14506361,
+      "transaction": "0x79529bbce3bfb811d10e37e8752e3c1c9778eb8818f8621f741eb77da82ab7e9",
+      "event": "Sync",
+      "logIndex": 338
+    },
+    {
+      "block": 14506361,
+      "transaction": "0xf87f6663ef539be83fc39bab743d403c54c7e6b4e31ba72c64e6802caf9dd447",
+      "event": "Sync",
+      "logIndex": 352
+    },
+    {
+      "block": 14506361,
+      "transaction": "0x6d189f3be384eef6e0a115f8d5f99efff21751dd0741b91f3d133345ee07c54e",
+      "event": "Sync",
+      "logIndex": 366
+    },
+    {
+      "block": 14506361,
+      "transaction": "0xf34fc9cba95e21759bfe33a980f005535c306a817f8e95c8b9d789e8e7014891",
+      "event": "Sync",
+      "logIndex": 380
+    },
+    {
+      "block": 14506361,
+      "transaction": "0x76000346c0b0b46213d474bc5fe28b4c33e11e24c1112bc641741a38b6086ccf",
+      "event": "Sync",
+      "logIndex": 394
+    },
+    {
+      "block": 14506361,
+      "transaction": "0x4eec98fdc2f97c6b68d2f744e03046a92bbc58cac649ad5ded2f76dee15aa0fd",
+      "event": "Sync",
+      "logIndex": 408
+    },
+    {
+      "block": 14506361,
+      "transaction": "0xe798671bea477317ae00008fa619e68c528ea45d646a96817795a60f53e4703d",
+      "event": "Sync",
+      "logIndex": 422
+    },
+    {
+      "block": 14506361,
+      "transaction": "0x8e077471b340b7b01b6ec3abc40f05f02f4c485462e04f05547b6b2c75d2fcf2",
+      "event": "Sync",
+      "logIndex": 436
+    },
+    {
+      "block": 14506361,
+      "transaction": "0x3145e46f37ff232c188bdf30e0e32181a1c7edb8baf30642ac2d25df4858b230",
+      "event": "Sync",
+      "logIndex": 450
+    },
+    {
+      "block": 14506362,
+      "transaction": "0x7a737219e098bcdb12539f07ecf0a3e057fc3d9cc1137a58a84e17828542613b",
+      "event": "Sync",
+      "logIndex": 0
+    },
+    {
+      "block": 14506362,
+      "transaction": "0x1533de917ccabf53c011862014ca8df159f822677e83ec9979a03c574cfcfc33",
+      "event": "Sync",
+      "logIndex": 20
+    },
+    {
+      "block": 14506362,
+      "transaction": "0x3dd667ac3774339a9fd4c63e34e14c7859ff63ecd03a654aefa06585707e09ec",
+      "event": "Sync",
+      "logIndex": 34
+    },
+    {
+      "block": 14506362,
+      "transaction": "0xba171317042d2caa9a906c990e682cecd32ec1f0250fd2c260191ac166cf032e",
+      "event": "Sync",
+      "logIndex": 48
+    },
+    {
+      "block": 14506362,
+      "transaction": "0x71f12241bf745622a3479ea7929aa96af68be6eef37db61e78c74fb1716ba851",
+      "event": "Sync",
+      "logIndex": 62
+    },
+    {
+      "block": 14506362,
+      "transaction": "0x41c7431fe1eb20b85357a482d0a140b2c0f580f962457bf97eed5429936750b8",
+      "event": "Sync",
+      "logIndex": 76
+    },
+    {
+      "block": 14506362,
+      "transaction": "0x4f9bc5f51abe0a9390903a83183492412fad0d5ce251bdbc70581bab2cc1bb9c",
+      "event": "Sync",
+      "logIndex": 90
+    },
+    {
+      "block": 14506362,
+      "transaction": "0x641fc00e87007b06f5c4e6687add493d2c0b6f683f7afbad4b0152e8d2c8b027",
+      "event": "Sync",
+      "logIndex": 104
+    },
+    {
+      "block": 14506362,
+      "transaction": "0xd0ee4769fec286f57988d91a5237de35464592d0800e2f3a4a75e7c7d0b5b794",
+      "event": "Sync",
+      "logIndex": 118
+    },
+    {
+      "block": 14506362,
+      "transaction": "0x73dc4045501363cd4ee83e235fbd78bdc5e0c6618c3d7ad945e891df1c995d82",
+      "event": "Sync",
+      "logIndex": 132
+    },
+    {
+      "block": 14506362,
+      "transaction": "0x59f0bd52746d918ea1604aac96662cef72f2bc13c33c67667f1d189f5d152d70",
+      "event": "Sync",
+      "logIndex": 146
+    },
+    {
+      "block": 14506362,
+      "transaction": "0x78c9eccd74ac39e3387cbba6f54a847c2c807c701ffff51eb362bb1bcb79f2c4",
+      "event": "Sync",
+      "logIndex": 160
+    },
+    {
+      "block": 14506362,
+      "transaction": "0xb4803fc2af5fb0372578afacd6c68105cbcf89a5b3bad44e432a84f0c6363fef",
+      "event": "Sync",
+      "logIndex": 174
+    },
+    {
+      "block": 14506362,
+      "transaction": "0xcce7e4b2ebfa011022464ff754a9672d8b46e8ef7108c7666cfe2b14684c16a0",
+      "event": "Sync",
+      "logIndex": 188
+    },
+    {
+      "block": 14506362,
+      "transaction": "0xefcea1eb6d15ad205572ae5859d33e873657607b8516f4a0554416385344e219",
+      "event": "Sync",
+      "logIndex": 202
+    },
+    {
+      "block": 14506362,
+      "transaction": "0x3e9a60b98421910a3e1cbf7abf65f2583894b848996ce0d60757f6d73e543b29",
+      "event": "Sync",
+      "logIndex": 216
+    },
+    {
+      "block": 14506362,
+      "transaction": "0x8455a107f3bcc5f1fe67739c70f8cfd364843026d68ae32821d3005d46b997bf",
+      "event": "Sync",
+      "logIndex": 230
+    },
+    {
+      "block": 14506362,
+      "transaction": "0x9b428a3e5f4e3cc152d754a52f2d44bcdfe93e12a834d2a05cda437d174319e4",
+      "event": "Sync",
+      "logIndex": 244
+    },
+    {
+      "block": 14506362,
+      "transaction": "0x67c659de1fbcccdaaa371138a859aee02957db4828adba4209904e4668614249",
+      "event": "Sync",
+      "logIndex": 258
+    },
+    {
+      "block": 14506362,
+      "transaction": "0x3809dbc676e9c6501e9259923b6e6460ddc347159d5643285c773a58376d35ba",
+      "event": "Sync",
+      "logIndex": 272
+    },
+    {
+      "block": 14506362,
+      "transaction": "0x2da23bc561776f8200b2c8018cf9965f56a5ad1e3f319228264e25def3e51e37",
+      "event": "Sync",
+      "logIndex": 286
+    },
+    {
+      "block": 14506362,
+      "transaction": "0x34c3469ce0b38b2d2db447e4328ced0bf3bed67dc668384272e6915dfa3bbdd4",
+      "event": "Sync",
+      "logIndex": 300
+    },
+    {
+      "block": 14506362,
+      "transaction": "0x62bc1a63b327a70abb2ee5e839cfedea9b2db8c49507ec5a7ec04d4b0d8d1006",
+      "event": "Sync",
+      "logIndex": 314
+    },
+    {
+      "block": 14506362,
+      "transaction": "0x81b6aa05c70539c76354cff36f4ad473ba84ada88b2d4b49e66e462396406fc5",
+      "event": "Sync",
+      "logIndex": 328
+    },
+    {
+      "block": 14506362,
+      "transaction": "0x4561eefc545713060c77d0c1323c9818f29ad5219ec79e1728f6cb1b0f1a0e0a",
+      "event": "Sync",
+      "logIndex": 342
+    },
+    {
+      "block": 14506362,
+      "transaction": "0xc5120f9509e1f16809d2a99b8a29772b49ab004c037754004021e4d294bafcb0",
+      "event": "Sync",
+      "logIndex": 356
+    },
+    {
+      "block": 14506362,
+      "transaction": "0x70c98e28a6f8e2c2278b6c1a27451f2ef6ed96cf0bc8c8b0756dae393bc83594",
+      "event": "Sync",
+      "logIndex": 370
+    },
+    {
+      "block": 14506362,
+      "transaction": "0xb27be09ab4c6d52ad371025000f5b3ea9744a63c777a3f149c2e905896f08707",
+      "event": "Sync",
+      "logIndex": 384
+    },
+    {
+      "block": 14506362,
+      "transaction": "0x3be142bcc613a58947565297177e19072d9973135ed66a24587a9c0ce8559b24",
+      "event": "Sync",
+      "logIndex": 398
+    },
+    {
+      "block": 14506362,
+      "transaction": "0x73c96100b8cfdcefa85aa8a6854f0aaabac3a8479e716d117a9c6d88f244339e",
+      "event": "Sync",
+      "logIndex": 412
+    },
+    {
+      "block": 14506362,
+      "transaction": "0x9f785010702a4d165eff1f21fc9224aaddc2a7d74e43a436fcc2456c0bdf0a22",
+      "event": "Sync",
+      "logIndex": 426
+    },
+    {
+      "block": 14506363,
+      "transaction": "0x3aad8a8efbf27e05148e82954736d3b1ad7d9017b6e43b34fa2771363fd5c0a0",
+      "event": "Sync",
+      "logIndex": 55
+    },
+    {
+      "block": 14506363,
+      "transaction": "0x630e6676f45396730d07e5e3f8e8f1cb31d6e39a61fa1d126a82b97e3138903a",
+      "event": "Sync",
+      "logIndex": 75
+    },
+    {
+      "block": 14506363,
+      "transaction": "0xbda6173634fe26d21f4746975dc4e1d3128a3862d49103fa4427d847e7317e6b",
+      "event": "Sync",
+      "logIndex": 89
+    },
+    {
+      "block": 14506363,
+      "transaction": "0x23a9267f1dd6bf9e02a52d5774a1fb11f4291f86d02c78fd23ca12d733113fd2",
+      "event": "Sync",
+      "logIndex": 103
+    },
+    {
+      "block": 14506363,
+      "transaction": "0x8ffd237056e52614ebb5191ef32600d16fc0d36e1d857c5f1ed598eb5a0c1611",
+      "event": "Sync",
+      "logIndex": 117
+    },
+    {
+      "block": 14506363,
+      "transaction": "0x3c4784d17a456d25af0bbcae379d3b04a1b8ccc13071059868c102d97353f8e9",
+      "event": "Sync",
+      "logIndex": 131
+    },
+    {
+      "block": 14506363,
+      "transaction": "0xb9dff56880d00d9aaba5ef980e64e24c7cead3f42a207fe6d54651a6a1a0e8a9",
+      "event": "Sync",
+      "logIndex": 145
+    },
+    {
+      "block": 14506363,
+      "transaction": "0x593253ced924a926ecf03288296c36f4c12075759757585a763bd2f8e7a79341",
+      "event": "Sync",
+      "logIndex": 159
+    },
+    {
+      "block": 14506363,
+      "transaction": "0x562022596fe9bbf43f2869581ec8cd0566c47d281b9accb6c91b3f413db36ffa",
+      "event": "Sync",
+      "logIndex": 173
+    },
+    {
+      "block": 14506363,
+      "transaction": "0xaa93d185e6c90f62a072e6843a7771fa2cb425f1bdfef28d303ecf3c65a970d2",
+      "event": "Sync",
+      "logIndex": 187
+    },
+    {
+      "block": 14506363,
+      "transaction": "0xfc28af243dc659bfb56b22022280b09d088f30ac20cbe119c4fea2835b78c6a1",
+      "event": "Sync",
+      "logIndex": 201
+    },
+    {
+      "block": 14506363,
+      "transaction": "0x311e24ef7704392875e87b23af0f3195cb1daeca25d6abada1cf0fcc34d4f384",
+      "event": "Sync",
+      "logIndex": 215
+    },
+    {
+      "block": 14506363,
+      "transaction": "0x902d6fb4cee9f8e0bdfa8845f3561a9987b1239dec5aea5e530eb08d67353799",
+      "event": "Sync",
+      "logIndex": 229
+    },
+    {
+      "block": 14506363,
+      "transaction": "0x01d81669de6a527d187ed79ad41608ae15eaa987ba41910e4ae61d4b7f1ecc43",
+      "event": "Sync",
+      "logIndex": 243
+    },
+    {
+      "block": 14506363,
+      "transaction": "0xab302743d45ed81c9b8d6e31031cd6865eed6887ad6f1766148e37ae86f77bdf",
+      "event": "Sync",
+      "logIndex": 257
+    },
+    {
+      "block": 14506363,
+      "transaction": "0x5fa9feb9348468f1f936493cdc9fe39c4c22d81d042410e05983e315a3f5accc",
+      "event": "Sync",
+      "logIndex": 271
+    },
+    {
+      "block": 14506363,
+      "transaction": "0x0cba9574d70aa172752801966488e009e939666dae26cc0fb60c325f1c453fe7",
+      "event": "Sync",
+      "logIndex": 285
+    },
+    {
+      "block": 14506363,
+      "transaction": "0x8b2ca0ae82ff178a612e66b8a94cdf520a5be40dd676edb683336a8979a4589e",
+      "event": "Sync",
+      "logIndex": 299
+    },
+    {
+      "block": 14506363,
+      "transaction": "0x3d1f717f604f6fc921ba51065829f7486005838f2599ac2e493b0ae6c82f67df",
+      "event": "Sync",
+      "logIndex": 313
+    },
+    {
+      "block": 14506363,
+      "transaction": "0x674e95958a5ac5ece51e647019b20e304f1c9e71d5588d748c5e6ed7cc518dfa",
+      "event": "Sync",
+      "logIndex": 327
+    },
+    {
+      "block": 14506363,
+      "transaction": "0xefeb90938080bc5f1cf8150d39a742c07a55db307fd3cf48ea1c6a546db57d65",
+      "event": "Sync",
+      "logIndex": 341
+    },
+    {
+      "block": 14506363,
+      "transaction": "0x7102b2ced98f63ff6be578f1e97558e429efa5ada95e73d9ccf8ae282ed28f25",
+      "event": "Sync",
+      "logIndex": 355
+    },
+    {
+      "block": 14506363,
+      "transaction": "0xdc12c8f657271f8d1bea09f923c1608d0b34c98d8ecaad201af0e64cd6160357",
+      "event": "Sync",
+      "logIndex": 369
+    },
+    {
+      "block": 14506363,
+      "transaction": "0x8208ce3508c487424a22b1143549bfdaa9a9dc822806bc00534b0b86237f9d7c",
+      "event": "Sync",
+      "logIndex": 383
+    },
+    {
+      "block": 14506363,
+      "transaction": "0x536c316019e8876f8f2bb1fd2ec1bd5dce50a83fd81e93de319cdb8fcfcb0390",
+      "event": "Sync",
+      "logIndex": 397
+    },
+    {
+      "block": 14506363,
+      "transaction": "0xc4b436998fdb4dc1c3358c9bd8112c2226c2e4cc1c3dde29c378bbd1471a2e28",
+      "event": "Sync",
+      "logIndex": 411
+    },
+    {
+      "block": 14506363,
+      "transaction": "0x324a9e6cfeabf55d0f20c5bd9034bab7b5793c7eb0cdabeed1e17e39ba904572",
+      "event": "Sync",
+      "logIndex": 425
+    },
+    {
+      "block": 14506363,
+      "transaction": "0x10e301ed98ae941a94866585d4bc57ca1a1cbff966f70e645ad8600cd7a29859",
+      "event": "Sync",
+      "logIndex": 439
+    },
+    {
+      "block": 14506364,
+      "transaction": "0x630f8f574578158cc8fdcde52e2a708d2d8ade6bc57793f1e69550c3470a0347",
+      "event": "Sync",
+      "logIndex": 5
+    },
+    {
+      "block": 14506364,
+      "transaction": "0x630f8f574578158cc8fdcde52e2a708d2d8ade6bc57793f1e69550c3470a0347",
+      "event": "Swap",
+      "logIndex": 6,
+      "amount0In": "1.321151207231971582",
+      "amount1In": "0.0",
+      "amount0Out": "0.0",
+      "amount1Out": "0.294511928419112176"
+    },
+    {
+      "block": 14506364,
+      "transaction": "0xf2ae10b3babcf71ae535184c5c44a57adaa33a3fe1ac9c48f6571104c69f2848",
+      "event": "Sync",
+      "logIndex": 21
+    },
+    {
+      "block": 14506364,
+      "transaction": "0xfeec4e8a2f0254d4c9c08744c80fb4de2031b3bb2742d5e47e660c665a6a5ea5",
+      "event": "Sync",
+      "logIndex": 41
+    },
+    {
+      "block": 14506364,
+      "transaction": "0xde65f058d11ad2f471115a00f66d6a1eabdbb9f78251a3701069af1d4f33816b",
+      "event": "Sync",
+      "logIndex": 55
+    },
+    {
+      "block": 14506364,
+      "transaction": "0xbf381da1b2f350cfb31f0e48e5c7398521ccd103ce250c9b99fe402f67a0d34d",
+      "event": "Sync",
+      "logIndex": 69
+    },
+    {
+      "block": 14506364,
+      "transaction": "0x0b51a34b4f38f70182c48003282fd4249ad7ed9e6f501525c71fee0a6ae15155",
+      "event": "Sync",
+      "logIndex": 83
+    },
+    {
+      "block": 14506364,
+      "transaction": "0xb52eaacd035ea0097277dd36bfd4e745699348ab7acbd8ae9cde6546a6f5bcec",
+      "event": "Sync",
+      "logIndex": 97
+    },
+    {
+      "block": 14506364,
+      "transaction": "0x77cafc351918ebdc7ba803515394b769ff11b1c81ecb13ce4ed755853b748db4",
+      "event": "Sync",
+      "logIndex": 111
+    },
+    {
+      "block": 14506364,
+      "transaction": "0xcd4a615cec1c9f182dd7656ca7686f831a511b07bb7cce352e991618ad917b9c",
+      "event": "Sync",
+      "logIndex": 125
+    },
+    {
+      "block": 14506364,
+      "transaction": "0x60bf20669121a14cc47c40b5f12dde85e4e6eddd8ba96befea9d0aa518af94bf",
+      "event": "Sync",
+      "logIndex": 139
+    },
+    {
+      "block": 14506364,
+      "transaction": "0x0f1a278ab31298530f3ce100f953eb01610ea0577fe046e10ac2ce52d59b55eb",
+      "event": "Sync",
+      "logIndex": 153
+    },
+    {
+      "block": 14506364,
+      "transaction": "0x3cb51d7038851e1f9031c5e4ef7d3d74699de2118f9a5130b9c1ca24a8bcdb72",
+      "event": "Sync",
+      "logIndex": 167
+    },
+    {
+      "block": 14506364,
+      "transaction": "0xbc98df53d263285c483d780742de6f2c99ea26492a7fb169cd39e416ffb67897",
+      "event": "Sync",
+      "logIndex": 181
+    },
+    {
+      "block": 14506364,
+      "transaction": "0xc438656c239f1dcc7e6687ede70789b1871da9e23838667c1ffaa9102ca43d9f",
+      "event": "Sync",
+      "logIndex": 195
+    },
+    {
+      "block": 14506364,
+      "transaction": "0x89a8a4ddbb699dd59df8f1dbd844f8c11fddbd900f973d562c14bdf14feac1ce",
+      "event": "Sync",
+      "logIndex": 209
+    },
+    {
+      "block": 14506364,
+      "transaction": "0xf3e0d0cc8086369b08fa5c5d61f383c8198b8c9616a583e37d8280d050cabf9a",
+      "event": "Sync",
+      "logIndex": 223
+    },
+    {
+      "block": 14506364,
+      "transaction": "0x46f752776113ad0380e0c283ffaeee064a583b953b3657dfbd0db9b09af0be80",
+      "event": "Sync",
+      "logIndex": 237
+    },
+    {
+      "block": 14506364,
+      "transaction": "0xabd2b9704e40b3f5743fa9b95d6ae975b146b8692c6580c8f537cfb99b25d4fd",
+      "event": "Sync",
+      "logIndex": 251
+    },
+    {
+      "block": 14506364,
+      "transaction": "0x35289253829385ec4d72adc3339a49a8380d90817e4ac8e75e05b4fb9aa087bd",
+      "event": "Sync",
+      "logIndex": 265
+    },
+    {
+      "block": 14506364,
+      "transaction": "0xd110791bee0d9b75984485c5bb3a161a2633313625a334fafb5a2e5821e27a76",
+      "event": "Sync",
+      "logIndex": 279
+    },
+    {
+      "block": 14506364,
+      "transaction": "0x5ee3ba6e311622e64b561c13fbb32804275a2d0d0782d91526474b490daabfe2",
+      "event": "Sync",
+      "logIndex": 293
+    },
+    {
+      "block": 14506364,
+      "transaction": "0x97ee02cd0151d9af6de9975c78760fb940f6bcfbf81ac94d1d7d7973d0acb630",
+      "event": "Sync",
+      "logIndex": 307
+    },
+    {
+      "block": 14506364,
+      "transaction": "0x04505a1693dded7059524c949f7953746af5cd97076e0892f86009942154714d",
+      "event": "Sync",
+      "logIndex": 321
+    },
+    {
+      "block": 14506364,
+      "transaction": "0x04039998e600bbdcef0476eaf3da29579d88a7bd392a5f832da01e702e56fbde",
+      "event": "Sync",
+      "logIndex": 335
+    },
+    {
+      "block": 14506371,
+      "transaction": "0x888cc730de73446932a29bd7366568cc864c557715465adb15c83b94ec605980",
+      "event": "Sync",
+      "logIndex": 67
+    },
+    {
+      "block": 14506371,
+      "transaction": "0x888cc730de73446932a29bd7366568cc864c557715465adb15c83b94ec605980",
+      "event": "Swap",
+      "logIndex": 68,
+      "amount0In": "12.5699067",
+      "amount1In": "0.0",
+      "amount0Out": "0.0",
+      "amount1Out": "2.67791943039878617"
+    },
+    {
+      "block": 14506372,
+      "transaction": "0x888a175b4eee9591197f943d6d0088feb756d148208091140b24cc921bcfe336",
+      "event": "Sync",
+      "logIndex": 8
+    },
+    {
+      "block": 14506372,
+      "transaction": "0x888a175b4eee9591197f943d6d0088feb756d148208091140b24cc921bcfe336",
+      "event": "Swap",
+      "logIndex": 9,
+      "amount0In": "18.3874475844",
+      "amount1In": "0.0",
+      "amount0Out": "0.0",
+      "amount1Out": "3.551565315011805694"
+    },
+    {
+      "block": 14506372,
+      "transaction": "0xbf755632b70321798cae41d50e1f765c5359532485755745242fe8449a055ec6",
+      "event": "Sync",
+      "logIndex": 23
+    },
+    {
+      "block": 14506372,
+      "transaction": "0xbf755632b70321798cae41d50e1f765c5359532485755745242fe8449a055ec6",
+      "event": "Swap",
+      "logIndex": 24,
+      "amount0In": "0.0",
+      "amount1In": "4.974108023827636246",
+      "amount0Out": "25.052384569627293116",
+      "amount1Out": "0.0"
+    },
+    {
+      "block": 14506372,
+      "transaction": "0xc29102f39f2b51f313b3f441cfaa1dd461b6cf8b4fbdf1bc599320cfb2e78ea2",
+      "event": "Sync",
+      "logIndex": 301
+    },
+    {
+      "block": 14506372,
+      "transaction": "0xc29102f39f2b51f313b3f441cfaa1dd461b6cf8b4fbdf1bc599320cfb2e78ea2",
+      "event": "Swap",
+      "logIndex": 302,
+      "amount0In": "10.0",
+      "amount1In": "0.0",
+      "amount0Out": "0.0",
+      "amount1Out": "2.068268568064998725"
+    },
+    {
+      "block": 14506373,
+      "transaction": "0x7344baee986c735a11c346a4a5c7d4ab1059f1f0c92e35c8c389b481eff4d3e8",
+      "event": "Sync",
+      "logIndex": 34
+    },
+    {
+      "block": 14506373,
+      "transaction": "0x7344baee986c735a11c346a4a5c7d4ab1059f1f0c92e35c8c389b481eff4d3e8",
+      "event": "Swap",
+      "logIndex": 35,
+      "amount0In": "51.70785607",
+      "amount1In": "0.0",
+      "amount0Out": "0.0",
+      "amount1Out": "8.903535821358705283"
+    },
+    {
+      "block": 14506374,
+      "transaction": "0x0917a80e9bebe031437642896608fed65a6e67e8bf6600f24e2aa82180c96f0e",
+      "event": "Sync",
+      "logIndex": 2
+    },
+    {
+      "block": 14506374,
+      "transaction": "0x0917a80e9bebe031437642896608fed65a6e67e8bf6600f24e2aa82180c96f0e",
+      "event": "Swap",
+      "logIndex": 3,
+      "amount0In": "0.0",
+      "amount1In": "1.36565206",
+      "amount0Out": "8.950353495319993774",
+      "amount1Out": "0.0"
+    },
+    {
+      "block": 14506374,
+      "transaction": "0xc917741dff7a98859df3875f43c7bf0bfb7ae4618eb693591d3bd3e9cd777c64",
+      "event": "Sync",
+      "logIndex": 29
+    },
+    {
+      "block": 14506374,
+      "transaction": "0xc917741dff7a98859df3875f43c7bf0bfb7ae4618eb693591d3bd3e9cd777c64",
+      "event": "Swap",
+      "logIndex": 30,
+      "amount0In": "0.0",
+      "amount1In": "8.727621219356239",
+      "amount0Out": "48.291707407500639692",
+      "amount1Out": "0.0"
+    },
+    {
+      "block": 14506376,
+      "transaction": "0x5382e856b597121e7a615c92d09d3df527ab69044ee1abdb90968e49693af7e3",
+      "event": "Sync",
+      "logIndex": 6
+    },
+    {
+      "block": 14506376,
+      "transaction": "0x5382e856b597121e7a615c92d09d3df527ab69044ee1abdb90968e49693af7e3",
+      "event": "Swap",
+      "logIndex": 7,
+      "amount0In": "0.300689656454146944",
+      "amount1In": "0.0",
+      "amount0Out": "0.0",
+      "amount1Out": "0.062384720046481526"
+    },
+    {
+      "block": 14506376,
+      "transaction": "0xdd8736099b545bede28aebc8bcdce4aab3d05530e0b20199c94f96c5f91ee7d4",
+      "event": "Sync",
+      "logIndex": 49
+    },
+    {
+      "block": 14506376,
+      "transaction": "0xdd8736099b545bede28aebc8bcdce4aab3d05530e0b20199c94f96c5f91ee7d4",
+      "event": "Swap",
+      "logIndex": 50,
+      "amount0In": "1.048956305690296148",
+      "amount1In": "0.0",
+      "amount0Out": "0.0",
+      "amount1Out": "0.216689364294186101"
+    },
+    {
+      "block": 14506381,
+      "transaction": "0xd813f01739c218fa4059f21f6dca3b12c3f163b58d70d20ed077194e341c28f7",
+      "event": "Sync",
+      "logIndex": 4
+    },
+    {
+      "block": 14506381,
+      "transaction": "0xd813f01739c218fa4059f21f6dca3b12c3f163b58d70d20ed077194e341c28f7",
+      "event": "Swap",
+      "logIndex": 5,
+      "amount0In": "3.63889591646431183",
+      "amount1In": "0.0",
+      "amount0Out": "0.0",
+      "amount1Out": "0.74056348740230052"
+    },
+    {
+      "block": 14506382,
+      "transaction": "0x8f1680cd75f39febc71e0efa6dcd7d649fa8b0e82fe2865c60ce80af6256e6a8",
+      "event": "Sync",
+      "logIndex": 17
+    },
+    {
+      "block": 14506382,
+      "transaction": "0x8f1680cd75f39febc71e0efa6dcd7d649fa8b0e82fe2865c60ce80af6256e6a8",
+      "event": "Swap",
+      "logIndex": 18,
+      "amount0In": "48.43499699",
+      "amount1In": "0.0",
+      "amount0Out": "0.0",
+      "amount1Out": "8.449896813105738711"
+    },
+    {
+      "block": 14506382,
+      "transaction": "0x6f2d5d43534328ed8aed46dc0ad48b99814e0696acff6aaf6b1729603c82a691",
+      "event": "Sync",
+      "logIndex": 24
+    },
+    {
+      "block": 14506383,
+      "transaction": "0x9a870a324d77322ac92062ddf47f85d557cefd1e849ca15eb85bb824677d2823",
+      "event": "Sync",
+      "logIndex": 2
+    },
+    {
+      "block": 14506383,
+      "transaction": "0x9a870a324d77322ac92062ddf47f85d557cefd1e849ca15eb85bb824677d2823",
+      "event": "Swap",
+      "logIndex": 3,
+      "amount0In": "0.0",
+      "amount1In": "1.045183301879607737",
+      "amount0Out": "6.742223282153159655",
+      "amount1Out": "0.0"
+    },
+    {
+      "block": 14506383,
+      "transaction": "0x685eca0eeeaeaf24e7532e69c8156f71e4869e9b8c556e663dabf98ac20b1109",
+      "event": "Sync",
+      "logIndex": 30
+    },
+    {
+      "block": 14506383,
+      "transaction": "0x685eca0eeeaeaf24e7532e69c8156f71e4869e9b8c556e663dabf98ac20b1109",
+      "event": "Swap",
+      "logIndex": 31,
+      "amount0In": "10.657671",
+      "amount1In": "0.0",
+      "amount0Out": "0.0",
+      "amount1Out": "1.625008870255807753"
+    },
+    {
+      "block": 14506383,
+      "transaction": "0xf618c4220de13d5dee2b9b13a17a5e06bf6367b17a8d5cdbd7431510b220f3fd",
+      "event": "Sync",
+      "logIndex": 60
+    },
+    {
+      "block": 14506383,
+      "transaction": "0xf618c4220de13d5dee2b9b13a17a5e06bf6367b17a8d5cdbd7431510b220f3fd",
+      "event": "Swap",
+      "logIndex": 61,
+      "amount0In": "0.0",
+      "amount1In": "0.8303665163036124",
+      "amount0Out": "5.491662463759985824",
+      "amount1Out": "0.0"
+    },
+    {
+      "block": 14506383,
+      "transaction": "0x5a43ca69d9d1c3e8f41a2558c6d2a4e9167ad590c951f74a7065de9ba1aaa537",
+      "event": "Sync",
+      "logIndex": 86
+    },
+    {
+      "block": 14506383,
+      "transaction": "0x5a43ca69d9d1c3e8f41a2558c6d2a4e9167ad590c951f74a7065de9ba1aaa537",
+      "event": "Swap",
+      "logIndex": 87,
+      "amount0In": "0.0",
+      "amount1In": "0.39300029538925728",
+      "amount0Out": "2.542235113357298396",
+      "amount1Out": "0.0"
+    },
+    {
+      "block": 14506383,
+      "transaction": "0x74de0f102ee809273a19141dd73fbc107711e2d66255e66c8c2aa896b5fe5f44",
+      "event": "Sync",
+      "logIndex": 112
+    },
+    {
+      "block": 14506383,
+      "transaction": "0x74de0f102ee809273a19141dd73fbc107711e2d66255e66c8c2aa896b5fe5f44",
+      "event": "Swap",
+      "logIndex": 113,
+      "amount0In": "0.0",
+      "amount1In": "7.106811177925834752",
+      "amount0Out": "40.508841158865759839",
+      "amount1Out": "0.0"
+    },
+    {
+      "block": 14506383,
+      "transaction": "0xe7328bbdfe2536ed19b70adc63dd7a3d1ea149c07f0978656929ac705ae134dd",
+      "event": "Sync",
+      "logIndex": 122
+    },
+    {
+      "block": 14506383,
+      "transaction": "0xe7328bbdfe2536ed19b70adc63dd7a3d1ea149c07f0978656929ac705ae134dd",
+      "event": "Swap",
+      "logIndex": 123,
+      "amount0In": "6.056753107154516965",
+      "amount1In": "0.0",
+      "amount0Out": "0.0",
+      "amount1Out": "1.168543397942856493"
+    },
+    {
+      "block": 14506384,
+      "transaction": "0x4573d898374027aabe29e45f5486a51bb80723aae56f5b52be1e9eaa76a0dfc1",
+      "event": "Sync",
+      "logIndex": 5
+    },
+    {
+      "block": 14506384,
+      "transaction": "0x4573d898374027aabe29e45f5486a51bb80723aae56f5b52be1e9eaa76a0dfc1",
+      "event": "Swap",
+      "logIndex": 6,
+      "amount0In": "1.687495914503253895",
+      "amount1In": "0.0",
+      "amount0Out": "0.0",
+      "amount1Out": "0.317866850786939384"
+    },
+    {
+      "block": 14506386,
+      "transaction": "0xf6e9c53b3bbd02409075f4f4f335f89d1a85061e9fb985653d01b6e303fe645b",
+      "event": "Sync",
+      "logIndex": 7
+    },
+    {
+      "block": 14506386,
+      "transaction": "0xf6e9c53b3bbd02409075f4f4f335f89d1a85061e9fb985653d01b6e303fe645b",
+      "event": "Swap",
+      "logIndex": 8,
+      "amount0In": "52.437687291",
+      "amount1In": "0.0",
+      "amount0Out": "0.0",
+      "amount1Out": "8.471990163874698341"
+    },
+    {
+      "block": 14506386,
+      "transaction": "0x288e9b7a544c90040b3150a3b1da3cda21ecdd4566e75db3bc0f60a48bc4a3fe",
+      "event": "Sync",
+      "logIndex": 21
+    },
+    {
+      "block": 14506386,
+      "transaction": "0x288e9b7a544c90040b3150a3b1da3cda21ecdd4566e75db3bc0f60a48bc4a3fe",
+      "event": "Swap",
+      "logIndex": 22,
+      "amount0In": "0.0",
+      "amount1In": "8.367134327156387477",
+      "amount0Out": "51.60888908132826566",
+      "amount1Out": "0.0"
+    },
+    {
+      "block": 14506389,
+      "transaction": "0xd9d432bd9f9ab2f0cd5606d5e0df9518aabf940852c2b96e01d3f97513a88145",
+      "event": "Sync",
+      "logIndex": 5
+    },
+    {
+      "block": 14506389,
+      "transaction": "0xd9d432bd9f9ab2f0cd5606d5e0df9518aabf940852c2b96e01d3f97513a88145",
+      "event": "Swap",
+      "logIndex": 6,
+      "amount0In": "1.97217705",
+      "amount1In": "0.0",
+      "amount0Out": "0.0",
+      "amount1Out": "0.365816565570787224"
+    }
+  ],
+  "snapshots": [
+    {
+      "block": 14506357,
+      "priceWethPerInv": 0.10668456415990853
+    },
+    {
+      "block": 14506358,
+      "priceWethPerInv": 5.998243255315418
+    },
+    {
+      "block": 14506359,
+      "priceWethPerInv": 0.21750403466540755
+    },
+    {
+      "block": 14506360,
+      "priceWethPerInv": 0.21750403466540755
+    },
+    {
+      "block": 14506361,
+      "priceWethPerInv": 0.22457722958333187
+    },
+    {
+      "block": 14506362,
+      "priceWethPerInv": 0.22457722958333187
+    },
+    {
+      "block": 14506365,
+      "priceWethPerInv": 0.22260707039316957
+    },
+    {
+      "block": 14506370,
+      "priceWethPerInv": 0.22260707039316957
+    },
+    {
+      "block": 14506380,
+      "priceWethPerInv": 0.20650070703478268
+    },
+    {
+      "block": 14506390,
+      "priceWethPerInv": 0.18493428572363416
+    }
+  ]
+}

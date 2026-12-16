@@ -1,0 +1,32 @@
+{
+  "source": "Ethereum historical blocks 14506357-14506359",
+  "pool": "0x328dFd0139e26cB0FEF7B0742B49b0fe4325F821",
+  "originalPurchaseWeth": 300,
+  "originalInvReceived": 374.3854770848422,
+  "initialSpotWethPerInv": 0.10668456415990853,
+  "manipulatedSpotWethPerInv": 5.998243255315418,
+  "correctedSpotWethPerInv": 0.21750403466540755,
+  "spotInflationFactor": 56.224096733663416,
+  "originalXinvOracleUsd": 394.23135418766145,
+  "inflatedXinvOracleUsd": 20926.79103400954,
+  "oracleInflationFactor": 53.08251312767984,
+  "observedCompetingTrade": {
+    "transaction": "0x7a7ebe24dcccef3caefc6c5f1c0e3584f4fe06bef9b3e5a59cde94f9d1f2725d",
+    "invSold": 245.67551674763976,
+    "wethReceived": 280.11148546747813
+  },
+  "counterfactualUnwind": {
+    "wethRecoveredWithoutInterference": 299.75936704117765,
+    "wethRecoveredAfterCorrection": 36.40034328005418,
+    "costWithoutInterferenceWeth": 0.2406329588223457,
+    "costAfterCorrectionWeth": 263.5996567199458,
+    "additionalCostFromCorrectionWeth": 263.35902376112347
+  },
+  "limitations": [
+    "Counterfactual unwind, not observed attacker net profit",
+    "Assumes the original buyer still controls the acquired INV",
+    "Uses real end-of-block reserves and 0.3% AMM swap fee",
+    "Does not include gas, other attack legs, or collateral obligations",
+    "Competing trader identity and motivation not established"
+  ]
+}

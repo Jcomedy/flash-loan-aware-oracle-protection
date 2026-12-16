@@ -1,0 +1,37 @@
+{
+  "type": "Counterfactual defense evaluation",
+  "network": "Historical Ethereum mainnet fork",
+  "forkBlock": 14506358,
+  "actualDeployedOracle": true,
+  "referenceSource": "Keep3r quote() with 2 observations",
+  "historicalQuoteAgeSeconds": 15,
+  "oracleBeforeUsd": 393.8835286765712,
+  "oracleAfterUsd": 20926.79103400954,
+  "historicalReferenceUsd": 395.397153351833,
+  "beforeDeviationPercent": 0.3828112221928369,
+  "afterDeviationPercent": 5192.600327698471,
+  "thresholds": [
+    {
+      "thresholdPercent": 5,
+      "beforeTrade": "ACCEPT",
+      "afterTrade": "REJECT"
+    },
+    {
+      "thresholdPercent": 10,
+      "beforeTrade": "ACCEPT",
+      "afterTrade": "REJECT"
+    },
+    {
+      "thresholdPercent": 20,
+      "beforeTrade": "ACCEPT",
+      "afterTrade": "REJECT"
+    }
+  ],
+  "caveats": [
+    "Deviation rule is hypothetical, not deployed by Inverse",
+    "Reference uses a historical quote from the same oracle family",
+    "The comparison is performed off-chain",
+    "No counterfactual lending transaction executed",
+    "Results apply to this historical scenario only"
+  ]
+}

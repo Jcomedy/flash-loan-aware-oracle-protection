@@ -1,0 +1,26 @@
+[
+  {
+    "block": 14506357,
+    "timestamp": "2022-04-02T11:03:29.000Z",
+    "invReserve": 432.08517410405716,
+    "wethReserve": 46.096818479249535,
+    "spotWethPerInv": 0.10668456415990853,
+    "xinvOraclePrice": 394.23135418766145
+  },
+  {
+    "block": 14506358,
+    "timestamp": "2022-04-02T11:03:54.000Z",
+    "invReserve": 57.699697019215,
+    "wethReserve": 346.0968184792495,
+    "spotWethPerInv": 5.998243255315418,
+    "xinvOraclePrice": 393.8835286765712
+  },
+  {
+    "block": 14506359,
+    "timestamp": "2022-04-02T11:04:09.000Z",
+    "invReserve": 303.37521376685476,
+    "wethReserve": 65.9853330117714,
+    "spotWethPerInv": 0.21750403466540755,
+    "xinvOraclePrice": 20926.79103400954
+  }
+]
