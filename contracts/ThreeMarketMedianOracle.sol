@@ -1,4 +1,3 @@
-// SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
 
 import {IPriceOracle} from "./interfaces/IPriceOracle.sol";
@@ -25,7 +24,10 @@ contract ThreeMarketMedianOracle is IPriceOracle {
     ) {
         require(block.chainid == 31337, "Local network only");
         require(maxAgeSeconds_ > 0, "Invalid maximum age");
-        require(maxPairDeviationBps_ < BPS, "Invalid pair tolerance");
+        require(
+            maxPairDeviationBps_ < BPS,
+            "Invalid pair tolerance"
+        );
 
         address referenceCollateral;
         address referenceUSDC;
