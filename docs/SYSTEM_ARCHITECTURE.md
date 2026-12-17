@@ -75,9 +75,15 @@ flowchart TD
 
 **EVM** means Ethereum Virtual Machine. Hardhat runs the EVM locally to execute the Solidity contracts. The off-chain scripts use the Hardhat provider to deploy contracts, submit transactions, and retrieve contract state and receipts. One arrow represents that shared connection. Inside the EVM, solid arrows show the main price and funding paths. The dashed arrow shows the adapter’s separate spot-price read for its deviation check. The AMMs and lenders use the same two mock tokens. Each test selects the pools and lender it needs.
 
-## How historical ETH prices enter the simulation
+## Historical Inverse Finance fork
 
-The [data collection script](../scripts/fetchThreeEthSources.mjs) aligns historical ETH/USD observations and saves them to the [three-source dataset](../data/eth-three-sources.json). The [replay test](../test/ETHThreeSourceReplay.test.ts) seeds each local pool at its source’s starting price. For each later observation, the runner uses simulated token swaps to move that pool toward its recorded target and saves a cumulative price observation. Each TWAP therefore reflects the **local pool’s price history**. The external data supplies targets, and the local contracts supply the prices used in lending. Individual experiments can deploy a subset of the three policies shown. The implemented replay reads saved snapshots.
+The historical experiments are separate from the mock testbed.
+They use deployed Inverse Finance contracts at pinned Ethereum blocks.
+
+The scripts replay the INV/WETH pool manipulation, the later competing
+trade, and borrowing through the actual Inverse Comptroller and markets.
+A custom oracle guard is installed on the local fork for comparison.
+Nothing is deployed to Ethereum mainnet.
 
 ## How the flash-loan simulation connects
 

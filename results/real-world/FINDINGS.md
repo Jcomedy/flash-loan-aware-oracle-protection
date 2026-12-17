@@ -51,3 +51,22 @@ The price manipulation was not occurring in an isolated market.
 
 A complete profitability conclusion requires accounting for the
 attacker's other assets, debt, collateral and execution costs.
+
+## Lending replay and defense
+
+The original borrowing transaction succeeded when replayed against
+the deployed Inverse Comptroller and lending markets on a local fork.
+
+After installing a hypothetical guarded oracle, the borrowing transaction
+reverted with `ORACLE_DEVIATION`.
+
+The fresh-reference control passed and the stale-reference control
+reverted with `STALE_REFERENCE`.
+
+Historical event logs show borrowing from four markets. The local
+transaction replay emitted Borrow events from three. It is therefore
+a partial reconstruction, not an exact reproduction of every borrowing
+event or the attacker's realized profit.
+
+The reference quote comes from the same oracle family. These results
+do not establish that the guard is production-ready.

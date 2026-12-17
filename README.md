@@ -1,61 +1,77 @@
-# Sample Hardhat 3 Project (`mocha` and `ethers`)
+# Flash-Loan-Aware Oracle Protection
 
-This project showcases a Hardhat 3 project using `mocha` for tests and the `ethers` library for Ethereum interactions.
+We study how manipulated AMM prices affect collateral-based lending. The project combines controlled Solidity experiments with a historical replay of the April 2022 Inverse Finance oracle exploit.
 
-To learn more about Hardhat 3, please visit the [Getting Started guide](https://hardhat.org/docs/getting-started#getting-started-with-hardhat-3). To share your feedback, join our [Hardhat 3](https://hardhat.org/hardhat3-telegram-group) Telegram group or [open an issue](https://github.com/NomicFoundation/hardhat/issues/new) in our GitHub issue tracker.
+## Implementation
 
-## Project Overview
+The local testbed compares three price sources: AMM spot price, TWAP with freshness and deviation checks, and the median of three TWAPs. Custom AMM and lending contracts allow matched attack and borrowing tests.
 
-This example project includes:
+Separately, we use a historical Ethereum mainnet fork to execute transactions against deployed Inverse Finance contracts. These tests use the real INV/WETH pool, lending oracle, Comptroller, and lending markets. Our defensive oracle is experimental and was installed only on the fork.
 
-- A simple Hardhat configuration file.
-- Foundry-compatible Solidity unit tests.
-- TypeScript integration tests using `mocha` and ethers.js
-- Examples demonstrating how to connect to different types of networks, including locally simulating OP mainnet.
+The historical Inverse incident was not a flash-loan attack.
 
-## Usage
+## Setup
 
-### Running Tests
+Requires Node.js 22+, Python 3.9+, and Git.
 
-To run all the tests in the project, execute the following command:
-
-```shell
-npx hardhat test
+```sh
+npm ci
+python3 -m venv .venv
+.venv/bin/python -m pip install -r analysis/requirements.txt
+npm run check
+npm test
 ```
 
-You can also selectively run the Solidity or `mocha` tests:
+The mock tests do not require an Ethereum RPC provider.
 
-```shell
-npx hardhat test solidity
-npx hardhat test mocha
+## Reproduce the experiments
+
+```sh
+npx hardhat run scripts/compareOracles.ts
+.venv/bin/python analysis/compare_oracles.py
+
+npx hardhat run scripts/securityExperiments.ts
+.venv/bin/python analysis/security_report.py
+
+.venv/bin/python -m unittest discover -s analysis
 ```
 
-### Make a deployment to Sepolia
+Experiment settings are in `experiments/config.json`. Generated tables, figures, and measurements are in `results/`.
 
-This project includes an example Ignition module to deploy the contract. You can deploy this module to a locally simulated chain or to Sepolia.
+## Historical Ethereum replay
 
-To run the deployment to a local chain:
+An archive-capable Ethereum mainnet RPC endpoint is required. Create a local `.env.inverse` file containing `MAINNET_RPC_URL`. Do not commit credentials.
 
-```shell
-npx hardhat ignition deploy ignition/modules/Counter.ts
+```sh
+set -a
+source .env.inverse
+set +a
+
+npx hardhat run scripts/historical/testRealPoolSwap.ts --network inverseFork
+npx hardhat run scripts/historical/replayCompetingTrade.ts --network inverseCorrectiveFork
+npx hardhat run scripts/historical/testNormalGuard.ts --network inverseCorrectiveFork
+npx hardhat run scripts/historical/testStaleGuard.ts --network inverseFork
+npx hardhat run scripts/historical/testRealLendingDefense.ts --network inverseCorrectiveFork
+
+unset MAINNET_RPC_URL
 ```
 
-To run the deployment to Sepolia, you need an account with funds to send the transaction. The provided Hardhat configuration includes a Configuration Variable called `SEPOLIA_PRIVATE_KEY`, which you can use to set the private key of the account you want to use.
+Fork blocks are pinned in `hardhat.config.ts`. The scripts reproduce the pool manipulation, a later competing trade, and original versus guarded borrowing.
 
-You can set the `SEPOLIA_PRIVATE_KEY` variable using the `hardhat-keystore` plugin or by setting it as an environment variable.
+## Findings
 
-To set the `SEPOLIA_PRIVATE_KEY` config variable using `hardhat-keystore`:
+The historical pool's spot price increased from approximately 0.107 to 5.998 WETH per INV. A separate trader subsequently sold INV before the borrowing transaction. The lending oracle's xINV valuation increased approximately 53-fold.
 
-```shell
-npx hardhat keystore set SEPOLIA_PRIVATE_KEY
-```
+The original borrowing transaction succeeded in our local replay. With a hypothetical deviation guard installed, the borrowing attempt was rejected.
 
-After setting the variable, you can run the deployment with the Sepolia network:
+Historical event logs record about $14.85 million in gross borrowing across four markets. The local transaction replay emitted Borrow events from three markets. Gross borrowing is not realized attacker profit.
 
-```shell
-npx hardhat ignition deploy --network sepolia ignition/modules/Counter.ts
-```
+See `results/real-world/FINDINGS.md` for the historical measurements and limitations.
 
-## Experiments
+## Limitations
 
-See [docs/EXPERIMENTS.md](docs/EXPERIMENTS.md) to rerun them and [results/README.md](results/README.md) for the findings.
+The mock experiments use controlled liquidity and scripted trades. Their outcomes are not estimates of real-world attack probabilities.
+
+The historical defense uses a reference from the same oracle family, not an independent feed. A stale reference can prevent legitimate borrowing. The replay is partial, and attacker profitability has not been fully established.
+
+This is research code, not a production lending system.
