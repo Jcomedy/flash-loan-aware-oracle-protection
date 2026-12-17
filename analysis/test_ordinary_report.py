@@ -20,7 +20,7 @@ class ComparisonReportTests(unittest.TestCase):
     def test_saved_results_match_code_and_central_findings(self):
         validate(self.data)
         frame = summarize(self.data)
-        self.assertEqual(len(frame), 213)
+        self.assertEqual(len(frame), 210)
         center = frame[(frame.pool_depth == 100000) & (frame.window_seconds == 120) & (frame.tolerance_bps == 1000)]
         for scenario, counts in [("rise", [0, 5, 0]), ("one_source_paused", [0, 0, 3])]:
             rows = center[center.scenario == scenario].set_index("oracle")

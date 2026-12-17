@@ -36,6 +36,8 @@ if (!correction || !borrowing || !historicalBlock) {
     throw new Error("Missing historical transaction");
 }
 
+const confirmedBorrowing = borrowing;
+
 console.log("\n=== REAL INVERSE LENDING DEFENSE ===");
 
 // Reproduce the historical competing trade.
@@ -66,12 +68,12 @@ if (correctionReceipt?.status !== 1) {
 console.log("Historical competing trade: REPLAYED");
 
 // Prepare the actual historical borrower.
-await networkHelpers.impersonateAccount(borrowing.from);
+await networkHelpers.impersonateAccount(confirmedBorrowing.from);
 await networkHelpers.setBalance(
-    borrowing.from, ethers.parseEther("10")
+    confirmedBorrowing.from, ethers.parseEther("10")
 );
 
-const borrower = await ethers.getSigner(borrowing.from);
+const borrower = await ethers.getSigner(confirmedBorrowing.from);
 
 const controller = new ethers.Contract(
     CONTROLLER,
@@ -103,10 +105,10 @@ const markets = new Set([
 
 async function replayBorrow() {
     const transaction = await borrower.sendTransaction({
-        to: borrowing.to,
-        data: borrowing.data,
-        value: borrowing.value,
-        gasLimit: borrowing.gasLimit
+        to: confirmedBorrowing.to,
+        data: confirmedBorrowing.data,
+        value: confirmedBorrowing.value,
+        gasLimit: confirmedBorrowing.gasLimit
     });
 
     const receipt = await transaction.wait();
@@ -260,7 +262,8 @@ console.log("Baseline borrow success:", baselineSucceeded);
 console.log("Protected borrow rejected:", !protectedSucceeded);
 console.log("Saved real_lending_defense.json");
 
-if (!baselineSucceeded || protectedSucceeded) {
+if (!baselineSucceeded || protectedSucceeded ||
+    !protectedReason.includes("ORACLE_DEVIATION")) {
     throw new Error(
         "Comparison not conclusive: inspect replay results"
     );

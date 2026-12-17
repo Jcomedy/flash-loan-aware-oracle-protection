@@ -62,9 +62,11 @@ contract HistoricalOracleGuard {
             return original;
         }
 
-        (uint256 invEth, ) = IHistoricalKeep3r(keep3r).quote(
+        (uint256 invEth, uint256 referenceAge) = IHistoricalKeep3r(keep3r).quote(
             inv, 1e18, weth, 2
         );
+
+        require(referenceAge <= 3600, "STALE_REFERENCE");
 
         int256 ethAnswer = IHistoricalEthFeed(ethFeed).latestAnswer();
         require(ethAnswer > 0, "BAD_ETH_PRICE");

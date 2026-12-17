@@ -8,33 +8,22 @@ const connection = await network.create("hardhatMainnet");
 const { ethers, networkHelpers: nh } = connection;
 const unit = ethers.parseEther("1");
 const settings = JSON.parse(await readFile("experiments/config.json", "utf8"));
-const historyText = await readFile("data/eth-three-sources.json", "utf8");
-const history = JSON.parse(historyText);
-const keys = ["coinbase", "kraken", "chainlink"] as const;
-const historical = history.observations as { timestamp: number; coinbase: number; kraken: number; chainlink: number; median: number; chainlinkAgeSeconds: number }[];
-assert(historical.length >= 10 && history.intervalSeconds === 300);
-historical.forEach((r, i) => {
-    assert(keys.every(k => Number.isFinite(r[k]) && r[k] > 0));
-    assert.equal(r.median, keys.map(k => r[k]).sort((a, b) => a - b)[1]);
-    assert(r.chainlinkAgeSeconds >= 0 && r.chainlinkAgeSeconds <= 3600);
-    if (i) assert.equal(r.timestamp - historical[i - 1].timestamp, history.intervalSeconds);
-});
 const inputPaths = ["contracts/MockERC20.sol", "contracts/SimpleAMM.sol", "contracts/TwapOracle.sol", "contracts/OracleAdapter.sol",
     "contracts/ThreeMarketMedianOracle.sol", "contracts/LendingProtocol.sol", "contracts/SpotPriceOracle.sol", "contracts/interfaces/IPriceOracle.sol",
-    "scripts/compareOracles.ts", "experiments/config.json", "data/eth-three-sources.json", "hardhat.config.ts", "package-lock.json"];
+    "scripts/compareOracles.ts", "experiments/config.json", "hardhat.config.ts", "package-lock.json"];
 const hashes: Record<string, string> = {};
 for (const path of inputPaths) hashes[path] = createHash("sha256").update(await readFile(path)).digest("hex");
 assert.equal((await ethers.provider.getNetwork()).chainId, 31337n);
 
-async function setup(depth: number, window: number, threshold: number, eth: boolean) {
+async function setup(depth: number, window: number, threshold: number) {
     const [owner, borrower, trader] = await ethers.getSigners();
-    const col = await ethers.deployContract("MockERC20", [eth ? "Mock ETH" : "Collateral", eth ? "mETH" : "COL"]);
+    const col = await ethers.deployContract("MockERC20", ["Collateral", "COL"]);
     const usd = await ethers.deployContract("MockERC20", ["Mock USD", "mUSD"]);
     const pools = [], twaps = [];
     for (let i = 0; i < 3; i++) {
         const pool = await ethers.deployContract("SimpleAMM", [col, usd, settings.ammFeeBps]);
         const x = ethers.parseEther(String(depth));
-        const y = eth ? ethers.parseEther((depth * historical[0][keys[i]]).toFixed(8)) : x;
+        const y = x;
         for (const [token, amount] of [[col, x], [usd, y]] as const) {
             await (await token.mint(owner.address, amount)).wait();
             await (await token.approve(pool, amount)).wait();
@@ -48,7 +37,7 @@ async function setup(depth: number, window: number, threshold: number, eth: bool
     const spot = await ethers.deployContract("SpotPriceOracle", [pools[0]]);
     const guarded = await ethers.deployContract("OracleAdapter", [twaps[0], settings.maxAgeSeconds, threshold]);
     const median = await ethers.deployContract("ThreeMarketMedianOracle", [await Promise.all(twaps.map(t => t.getAddress())), settings.maxAgeSeconds, threshold]);
-    const collateral = ethers.parseEther(eth ? "1" : settings.collateralCOL);
+    const collateral = ethers.parseEther(settings.collateralCOL);
     await (await col.mint(borrower.address, 3n * collateral)).wait();
     const lenders = [];
     for (const [name, oracle] of [["spot", spot], ["twap", guarded], ["median", median]] as const) {
@@ -69,15 +58,13 @@ const configurations = [
 ];
 const scenarios = ["stable", "rise", "fall", "regular_trading", "all_updates_paused", "one_source_paused", "fixed_purchase"];
 const cases = settings.poolDepths.flatMap((depth: number) => configurations.flatMap(([window, threshold]: number[]) => scenarios.map(scenario => ({ depth, window, threshold, scenario }))));
-cases.push({ depth: 1000, window: settings.baseline.windowSeconds, threshold: settings.baseline.thresholdBps, scenario: "eth_history" });
 const runs = [];
 try {
     for (const c of cases) {
         const snapshot = await nh.takeSnapshot();
         try {
             await nh.time.setNextBlockTimestamp(2_000_000_000);
-            const eth = c.scenario === "eth_history";
-            const f = await setup(c.depth, c.window, c.threshold, eth);
+            const f = await setup(c.depth, c.window, c.threshold);
             const warm = (await nh.time.latest()) + 12;
             const start = warm + c.window + 12;
             const paths = await Promise.all(f.pools.map(async p => [{ timestamp: 0, price: await p.getSpotPrice() }]));
@@ -98,24 +85,11 @@ try {
             for (let elapsed = 0; elapsed <= c.window; elapsed += 12) {
                 for (let i = 0; i < 3; i++) await observe(i, warm + elapsed + i);
             }
-            const horizon = eth ? (historical.length - 1) * 300 + 240 : 240;
+            const horizon = 240;
             const samples = [];
             for (let elapsed = 0; elapsed <= horizon; elapsed += 12) {
                 const time = start + elapsed;
-                const row = historical[Math.min(Math.floor(elapsed / 300), historical.length - 1)];
-                if (eth && elapsed > 0 && elapsed % 300 === 0 && elapsed <= (historical.length - 1) * 300) {
-                    for (let i = 0; i < 3; i++) {
-                        const current = Number(ethers.formatEther(await f.pools[i].getSpotPrice()));
-                        const target = row[keys[i]];
-                        const [x, y] = await f.pools[i].getReserves();
-                        const buying = target > current;
-                        const reserve = Number(ethers.formatEther(buying ? y : x));
-                        const amount = reserve * (Math.sqrt(buying ? target / current : current / target) - 1) / .997;
-                        if (amount > 1e-8) await trade(i, time + i, buying, ethers.parseEther(amount.toFixed(10)));
-                        const actual = Number(ethers.formatEther(await f.pools[i].getSpotPrice()));
-                        assert(Math.abs(actual - target) / target < .002);
-                    }
-                } else if (elapsed === 0 && ["rise", "fall"].includes(c.scenario)) {
+                if (elapsed === 0 && ["rise", "fall"].includes(c.scenario)) {
                     for (let i = 0; i < 3; i++) await trade(i, time + i, c.scenario === "rise", ethers.parseEther(String(c.depth / 10)));
                 } else if (elapsed === 0 && c.scenario === "fixed_purchase") {
                     await trade(0, time, true, ethers.parseEther("10000"));
@@ -127,7 +101,7 @@ try {
                     if (!paused) await observe(i, time + 3 + i);
                 }
                 if (await nh.time.latest() < time + 5) await nh.time.increaseTo(time + 5);
-                const reference = ethers.parseEther(eth ? row.median.toFixed(8) : c.scenario === "rise" ? "1.2" : c.scenario === "fall" ? ".83" : "1");
+                const reference = ethers.parseEther(c.scenario === "rise" ? "1.2" : c.scenario === "fall" ? ".83" : "1");
                 const borrow = ethers.parseEther(settings.ordinary.borrowMUSDC);
                 const referenceLimit = f.collateral * reference / unit * 7000n / 10000n;
                 assert(borrow <= referenceLimit, "Borrow must be eligible at the supplied reference");
@@ -157,7 +131,7 @@ try {
                     decisions.push({ oracle: name, outcome, price });
                 }
                 samples.push({ elapsed, timestamp: time + 5, reference: reference.toString(), referenceLimit: referenceLimit.toString(),
-                    historicalTimestamp: eth ? row.timestamp : null, externalChainlinkAge: eth ? row.chainlinkAgeSeconds + elapsed % 300 + 5 : null, quotes, decisions });
+                    quotes, decisions });
             }
             const receipts = [];
             for (const { name, lender } of f.lenders) {
@@ -182,6 +156,6 @@ try {
     for (const [path, hash] of Object.entries(hashes)) assert.equal(createHash("sha256").update(await readFile(path)).digest("hex"), hash);
     await mkdir("results/final", { recursive: true });
     await writeFile("results/final/measurements.json.gz", gzipSync(JSON.stringify({ schema: 1, settings, hashes,
-        historicalData: { start: history.start, end: history.end, sourceDetails: history.sourceDetails }, runs }, null, 2) + "\n", { level: 9 }));
+        runs }, null, 2) + "\n", { level: 9 }));
     console.log(`${runs.length} runs; ${runs.reduce((n, r) => n + r.samples.length, 0)} three-way sample points; ${runs.length * 3} loan receipts`);
 } finally { await connection.close(); }
