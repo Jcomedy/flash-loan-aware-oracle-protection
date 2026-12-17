@@ -1,5 +1,5 @@
 {
-  "measurements_sha256": "85fd920af2f5079391c30b48b7db14e99e0db01aef2426553ba96ceb6afdc7a6",
+  "measurements_sha256": "81b2cdbb71d78e71c986968e7bb9f10cf134c2c81296dbae081ada3b5c199c23",
   "grid_attacks": 3120,
   "demo_replay_attacks": 70,
   "source_sha256": {

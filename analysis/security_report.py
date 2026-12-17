@@ -18,10 +18,6 @@ COLORS = {"spot": "#737373", "twap": "#c17a28", "median": "#286a9c"}
 plt.rcParams.update({"figure.dpi": 130, "axes.spines.top": False, "axes.spines.right": False, "font.size": 9})
 
 
-def load(path):
-    return json.loads(gzip.open(path).read())
-
-
 def validate(data, check_hashes=True):
     required = {"contracts/ExperimentAttacker.sol", "contracts/LendingProtocol.sol", "contracts/OracleAdapter.sol", "contracts/TwapOracle.sol",
                 "contracts/ThreeMarketMedianOracle.sol", "contracts/SimpleAMM.sol", "scripts/securityExperiments.ts", "experiments/config.json"}
@@ -404,10 +400,10 @@ def main():
     ap.add_argument("--input", default=str(ROOT / "results/security/measurements.json.gz"))
     ap.add_argument("--skip-hash-check", action="store_true")
     a = ap.parse_args()
-    data = load(a.input)
+    raw = gzip.decompress(Path(a.input).read_bytes())
+    data = json.loads(raw)
     validate(data, not a.skip_hash_check)
     sec, *_ = report(data, ROOT / "results/security")
-    raw = Path(a.input).read_bytes()
     (ROOT / "results/security/provenance.json").write_text(json.dumps({"measurements_sha256": hashlib.sha256(raw).hexdigest(),
         "grid_attacks": len(data["grid"]), "demo_replay_attacks": len(data["demoReplay"]), "source_sha256": data["hashes"]}, indent=2) + "\n")
     demo_replay(data, ROOT / "results/attack-demos")
