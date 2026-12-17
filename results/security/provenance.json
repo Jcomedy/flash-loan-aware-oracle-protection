@@ -1,5 +1,5 @@
 {
-  "measurements_sha256": "1ee90d0ebe613bd9b33de90b363c1696a3ccbc0be233e4d8f6d1ec550ebf98fd",
+  "measurements_sha256": "85fd920af2f5079391c30b48b7db14e99e0db01aef2426553ba96ceb6afdc7a6",
   "grid_attacks": 3120,
   "demo_replay_attacks": 70,
   "source_sha256": {
@@ -16,7 +16,7 @@
     "contracts/interfaces/IPriceOracle.sol": "73cbdab40c9fc5d6c0705a513f24272a54a5c8a605f0f6d1476a87ada78660b1",
     "scripts/securityExperiments.ts": "8206119e1273a821ca638a6659bc5c887f04430254b06f93455e75f6584eb0d2",
     "experiments/config.json": "4dd15feeb6726a73c7de7cbc791f2924e2b51baf92913f9317652bfdc3ca132e",
-    "hardhat.config.ts": "fa98a3ded666ea5cfa7c8c37239826afd5d7ba844b5def8de7a672918cc43d46",
+    "hardhat.config.ts": "41dc2a2bce6ef57d97b8dd2c05ab5418da35355721f90159566cf8fbace2136e",
     "package-lock.json": "545e6bc9f46ac0cb734a427a87601754e45612d8b15e5e7d11cf15bc4e79a476"
   }
 }

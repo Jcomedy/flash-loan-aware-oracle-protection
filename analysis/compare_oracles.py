@@ -79,7 +79,6 @@ def validate(data):
     pairs={(w,b["thresholdBps"]) for w in settings["windowSeconds"]}|{(b["windowSeconds"],t) for t in settings["thresholdBps"]}
     expected_runs = {(scenario, depth, window, threshold) for scenario in SCENARIOS
                      for depth in [100000, 500000] for window, threshold in pairs}
-    expected_runs.add(("eth_history", 1000, 120, 1000))
     assert seen == expected_runs, "Scenario or parameter coverage differs from the ordinary-market design"
 
 
@@ -122,17 +121,6 @@ def plots(data, frame, out):
     axes[2].set(title='Same ordinary purchase',xlabel='Reserve per pool token',ylabel='Requests rejected (%)',xticks=[100000,500000],xticklabels=['100,000','500,000'])
     axes[2].legend(fontsize=8);fig.tight_layout();fig.savefig(out/'gas-liquidity.png',dpi=180);plt.close(fig)
 
-    r=next(r for r in data['runs'] if r['scenario']=='eth_history')
-    fig,ax=plt.subplots(figsize=(10,4.4))
-    times=[s['elapsed']/60 for s in r['samples']]
-    ax.step(times,[int(s['reference'])/1e18 for s in r['samples']],where='post',label='Snapshot median reference',color='black',linestyle='--')
-    for name in NAMES:
-        values=[]
-        for s in r['samples']:
-            q=s['quotes'];values.append((sorted(int(p['twap']) for p in q)[1] if name=='median' else int(q[0]['spot' if name=='spot' else 'twap']))/1e18)
-        ax.plot(times,values,label=NAMES[name],color=COLORS[name])
-    ax.set(title='Local replay of the committed ETH/USD snapshot',xlabel='Simulated minutes',ylabel='Mock USD per mock ETH')
-    ax.legend(fontsize=8);fig.tight_layout();fig.savefig(out/'eth-replay.png',dpi=180);plt.close(fig)
 
 
 if __name__ == '__main__':
@@ -144,6 +132,5 @@ if __name__ == '__main__':
     args.out.mkdir(parents=True,exist_ok=True);frame=summarize(data);frame.to_csv(args.out/'summary.csv',index=False,float_format='%.6g')
     plots(data,frame,args.out)
     (args.out/'provenance.json').write_text(json.dumps({'hashes':data['hashes'],'measurementsSha256':hashlib.sha256(raw).hexdigest(),
-        'runs':len(data['runs']),'threeWaySamples':sum(len(r['samples']) for r in data['runs']),'receipts':sum(len(r['receipts']) for r in data['runs']),
-        'historicalData':data['historicalData']},indent=2)+'\n')
-    print(f"Validated {len(data['runs'])} runs; wrote {len(frame)} summaries and four figures to {args.out}")
+        'runs':len(data['runs']),'threeWaySamples':sum(len(r['samples']) for r in data['runs']),'receipts':sum(len(r['receipts']) for r in data['runs'])},indent=2)+'\n')
+    print(f"Validated {len(data['runs'])} runs; wrote {len(frame)} summaries and three figures to {args.out}")

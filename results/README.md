@@ -1,5 +1,7 @@
 # Results
 
+These are controlled mock-market benchmarks, not estimates of real-world attack frequency or profitability. See `real-world/` for the historical Ethereum findings.
+
 All numbers come from `scripts/compareOracles.ts` and `scripts/securityExperiments.ts` (see [docs/EXPERIMENTS.md](../docs/EXPERIMENTS.md)). Amounts are mUSDC; the honest borrowing limit is 700. Rates are shares of the tested settings, not probabilities.
 
 ## `final/` – ordinary users
@@ -17,7 +19,6 @@ At the central setting (120 s window, 10% tolerance, 100k pools), 21 eligible re
 - TWAP refusals during a legitimate rise grow with the window (3 → 5 → 10 of 21 at 60/120/240 s), and borrowing recovers after 41 / 65 / 125 s. Looser tolerance helps (8 → 5 → 1 at 5/10/20%).
 - Responsiveness: the TWAP gets within 5% of the new price 53 / 89 / 173 s after the rise; spot does so immediately.
 - In 500k pools the same 10k purchase is refused 0 times instead of 5.
-- ETH replay (12 real snapshots, 296 requests each): no refusals, all prices within 0.1% of the snapshot median.
 - Borrow gas 121k / 181k / 302k; keeper gas per 12 s update 0 / 85k / 256k.
 
 ## `security/` – attacks (3,060 attacks + 60 controls)

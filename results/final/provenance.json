@@ -8,27 +8,13 @@
     "contracts/LendingProtocol.sol": "ed816705598750306c2703fa22fdc8f762062e84034cbc16c0a24fb0531c532e",
     "contracts/SpotPriceOracle.sol": "b6b22462c7efac928c7e7882a9bfe068d23c8b823a241f95d9e312254af402e8",
     "contracts/interfaces/IPriceOracle.sol": "73cbdab40c9fc5d6c0705a513f24272a54a5c8a605f0f6d1476a87ada78660b1",
-    "scripts/compareOracles.ts": "70c67d461f711326950280515df73ca6db94d513a7871596ba2810d34641d03e",
+    "scripts/compareOracles.ts": "ecd18b2bbb6b39ad0dea64a133ccbfac14c94ee6ffb6cfd800685824de3545ba",
     "experiments/config.json": "4dd15feeb6726a73c7de7cbc791f2924e2b51baf92913f9317652bfdc3ca132e",
-    "data/eth-three-sources.json": "ca58cb7a7d758219d9f59c4d067ca13123fddbde3754a2e48abd7f55e96cd560",
-    "hardhat.config.ts": "fa98a3ded666ea5cfa7c8c37239826afd5d7ba844b5def8de7a672918cc43d46",
+    "hardhat.config.ts": "41dc2a2bce6ef57d97b8dd2c05ab5418da35355721f90159566cf8fbace2136e",
     "package-lock.json": "545e6bc9f46ac0cb734a427a87601754e45612d8b15e5e7d11cf15bc4e79a476"
   },
-  "measurementsSha256": "89ec010589d9fa31d8649677118934ed778545ffc01d231c00e8cda3fa25aeb5",
-  "runs": 71,
-  "threeWaySamples": 1766,
-  "receipts": 213,
-  "historicalData": {
-    "start": "2026-12-12T19:10:00.000Z",
-    "end": "2026-12-12T20:10:00.000Z",
-    "sourceDetails": {
-      "coinbase": "https://api.exchange.coinbase.com/products/ETH-USD/candles?granularity=300&start=2026-12-12T19%3A05%3A00.000Z&end=2026-12-12T20%3A15%3A00.000Z",
-      "kraken": "https://api.kraken.com/0/public/OHLC?pair=ETHUSD&interval=5&since=1797102300",
-      "chainlinkFeed": "0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419",
-      "chainlinkNetwork": "Ethereum Mainnet",
-      "chainlinkDescription": "ETH / USD",
-      "chainlinkDecimals": 8,
-      "chainlinkRPC": "https://ethereum-rpc.publicnode.com"
-    }
-  }
+  "measurementsSha256": "5eb18b1a158fa16f2fc15428d4346b0ab1e22cc0276a50de3d819e5bc3783189",
+  "runs": 70,
+  "threeWaySamples": 1470,
+  "receipts": 210
 }

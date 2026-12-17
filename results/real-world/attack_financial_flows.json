@@ -1,0 +1,68 @@
+{
+  "source": "Ethereum mainnet block 14506359",
+  "actualDeployedLendingContracts": true,
+  "historicalBorrowing": [
+    {
+      "market": "0x7fcb7dac61ee35b3d4a51117a7c58d53f0a8a670",
+      "symbol": "DOLA",
+      "amount": 3999669.029654761,
+      "priceUsd": 1,
+      "valueUsd": 3999669.029654761
+    },
+    {
+      "market": "0x697b4acaa24430f254224eb794d2a85ba1fa1fb8",
+      "symbol": "ETH",
+      "amount": 1588.263719446159,
+      "priceUsd": 3488.82,
+      "valueUsd": 5541166.229678148
+    },
+    {
+      "market": "0x17786f3813e6ba35343211bd8fe18ec4de14f28b",
+      "symbol": "WBTC",
+      "amount": 94.03071805,
+      "priceUsd": 46650.31,
+      "valueUsd": 4386562.146555096
+    },
+    {
+      "market": "0xde2af899040536884e062d3a334f2dd36f34b4a4",
+      "symbol": "YFI",
+      "amount": 39.36844089932844,
+      "priceUsd": 23461.25944812,
+      "valueUsd": 923633.2060071232
+    }
+  ],
+  "grossBorrowedValueUsd": 14851030.61189513,
+  "transactions": [
+    {
+      "label": "Attack preparation",
+      "hash": "0x20a6dcff06a791a7f8be9f423053ce8caee3f9eecc31df32445fc98d4ccd8365",
+      "sender": "0x8B4C1083cd6Aef062298E1Fa900df9832c8351b3",
+      "gasUsed": "875312",
+      "gasFeeEth": 1.750624
+    },
+    {
+      "label": "Attacker borrowing",
+      "hash": "0x600373f67521324c8068cfd025f121a0843d57ec813411661b07edc5ff781842",
+      "sender": "0x117C0391B3483E32AA665b5ecb2Cc539669EA7E9",
+      "gasUsed": "1464734",
+      "gasFeeEth": 0.5858936
+    },
+    {
+      "label": "Separate competing trade",
+      "hash": "0x7a7ebe24dcccef3caefc6c5f1c0e3584f4fe06bef9b3e5a59cde94f9d1f2725d",
+      "sender": "0xf14e23199b30a9fc4CA5FC9F4e3B716C20eCBE82",
+      "gasUsed": "281383",
+      "gasFeeEth": 0.013144285558230795
+    }
+  ],
+  "attackTransactionGasEth": 2.3365176,
+  "limitations": [
+    "Borrowed principal is not realized attacker profit",
+    "Historical prices are end-of-block oracle readings",
+    "Native ETH borrow verified from the lending event",
+    "Native ETH internal-transfer traces not reconstructed",
+    "Collateral forfeiture and financing not yet reconciled",
+    "The competing trader's gas is not an attacker expense",
+    "Private or off-chain positions are unknown"
+  ]
+}

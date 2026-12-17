@@ -20,6 +20,22 @@ export default defineConfig({
     },
   },
   networks: {
+    inverseCorrectiveFork: {
+      type: "edr-simulated",
+      chainType: "l1",
+      forking: {
+        url: configVariable("MAINNET_RPC_URL"),
+        blockNumber: 14506358,
+      },
+    },
+    inverseFork: {
+      type: "edr-simulated",
+      chainType: "l1",
+      forking: {
+        url: configVariable("MAINNET_RPC_URL"),
+        blockNumber: 14506357,
+      },
+    },
     hardhatMainnet: {
       type: "edr-simulated",
       chainType: "l1",

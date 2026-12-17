@@ -1,0 +1,26 @@
+[
+  {
+    "block": 14506357,
+    "invEth": 0.1129984791957342,
+    "ethUsd": 3488.82,
+    "calculated": 394.23135418766145,
+    "reported": 394.23135418766145,
+    "elapsedSeconds": 501390
+  },
+  {
+    "block": 14506358,
+    "invEth": 0.1128987820170061,
+    "ethUsd": 3488.82,
+    "calculated": 393.88352867657125,
+    "reported": 393.8835286765712,
+    "elapsedSeconds": 509434
+  },
+  {
+    "block": 14506359,
+    "invEth": 5.998243255315419,
+    "ethUsd": 3488.82,
+    "calculated": 20926.79103400954,
+    "reported": 20926.79103400954,
+    "elapsedSeconds": 15
+  }
+]

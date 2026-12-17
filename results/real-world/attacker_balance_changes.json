@@ -1,0 +1,151 @@
+{
+  "beforeBlock": 14506357,
+  "afterBlock": 14506359,
+  "addresses": [
+    {
+      "label": "attackContract",
+      "address": "0xeA0c959BBb7476DDD6cD4204bDee82b790AA1562",
+      "assets": {
+        "ETH": {
+          "before": "0.0",
+          "after": "0.0",
+          "change": "0.0"
+        },
+        "WETH": {
+          "before": "500.0",
+          "after": "0.0",
+          "change": "-500.0"
+        },
+        "INV": {
+          "before": "0.0",
+          "after": "0.0",
+          "change": "0.0"
+        },
+        "xINV": {
+          "before": "0.0",
+          "after": "1156.068044897457678753",
+          "change": "1156.068044897457678753"
+        },
+        "DOLA": {
+          "before": "0.0",
+          "after": "0.0",
+          "change": "0.0"
+        },
+        "WBTC": {
+          "before": "0.0",
+          "after": "0.0",
+          "change": "0.0"
+        },
+        "YFI": {
+          "before": "0.0",
+          "after": "0.0",
+          "change": "0.0"
+        },
+        "USDC": {
+          "before": "0.0",
+          "after": "0.0",
+          "change": "0.0"
+        }
+      }
+    },
+    {
+      "label": "preparationSender",
+      "address": "0x8B4C1083cd6Aef062298E1Fa900df9832c8351b3",
+      "assets": {
+        "ETH": {
+          "before": "38.302827691896285471",
+          "after": "1624.815923138055382445",
+          "change": "1586.513095446159096974"
+        },
+        "WETH": {
+          "before": "0.0",
+          "after": "0.0",
+          "change": "0.0"
+        },
+        "INV": {
+          "before": "0.0",
+          "after": "0.0",
+          "change": "0.0"
+        },
+        "xINV": {
+          "before": "0.0",
+          "after": "0.0",
+          "change": "0.0"
+        },
+        "DOLA": {
+          "before": "0.0",
+          "after": "3999669.029654761043260989",
+          "change": "3999669.029654761043260989"
+        },
+        "WBTC": {
+          "before": "0.0",
+          "after": "94.03071805",
+          "change": "94.03071805"
+        },
+        "YFI": {
+          "before": "0.0",
+          "after": "39.368440899328442",
+          "change": "39.368440899328442"
+        },
+        "USDC": {
+          "before": "0.0",
+          "after": "0.0",
+          "change": "0.0"
+        }
+      }
+    },
+    {
+      "label": "borrowingSender",
+      "address": "0x117C0391B3483E32AA665b5ecb2Cc539669EA7E9",
+      "assets": {
+        "ETH": {
+          "before": "1.4905344",
+          "after": "0.9046408",
+          "change": "-0.5858936"
+        },
+        "WETH": {
+          "before": "0.0",
+          "after": "0.0",
+          "change": "0.0"
+        },
+        "INV": {
+          "before": "0.0",
+          "after": "0.0",
+          "change": "0.0"
+        },
+        "xINV": {
+          "before": "0.0",
+          "after": "0.0",
+          "change": "0.0"
+        },
+        "DOLA": {
+          "before": "0.0",
+          "after": "0.0",
+          "change": "0.0"
+        },
+        "WBTC": {
+          "before": "0.0",
+          "after": "0.0",
+          "change": "0.0"
+        },
+        "YFI": {
+          "before": "0.0",
+          "after": "0.0",
+          "change": "0.0"
+        },
+        "USDC": {
+          "before": "0.0",
+          "after": "0.0",
+          "change": "0.0"
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "Only three identified addresses are included",
+    "Ownership or coordination between addresses is not proven",
+    "End-of-block balances are not transaction-level profit",
+    "Borrowing liabilities and pledged collateral must be valued separately",
+    "Unobserved wallets and off-chain activity are excluded"
+  ]
+}

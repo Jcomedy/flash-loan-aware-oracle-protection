@@ -29,7 +29,7 @@ The reference price stays at 1 mUSDC/COL, so an honest borrower can take at most
 
 ## Ordinary market (`compareOracles.ts`)
 
-Seven scenarios (stable, ±20% rise/fall, regular trading, all updates paused, one source paused, a fixed 10k purchase) across 60/120/240 s windows, 5/10/20% tolerances and both pool sizes, plus a replay of 12 committed ETH/USD snapshots. Each run asks every lender for the same eligible 300 mUSDC loan every 12 s and records accept/reject, prices and gas.
+Seven scenarios (stable, ±20% rise/fall, regular trading, all updates paused, one source paused, a fixed 10k purchase) across 60/120/240 s windows, 5/10/20% tolerances and both pool sizes. Each run asks every lender for the same eligible 300 mUSDC loan every 12 s and records accept/reject, prices and gas.
 
 ## Attacks (`securityExperiments.ts`)
 
